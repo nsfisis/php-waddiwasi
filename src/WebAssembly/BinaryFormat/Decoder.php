@@ -541,7 +541,7 @@ final class Decoder
         $mode = $this->decodeU32();
         if ($mode === 0) {
             $offset = $this->decodeExpr();
-            $init = $this->decodeVec($this->decodeByte(...));
+            $init = $this->decodeBytes();
             return new Data(
                 $init,
                 DataMode::Active(
@@ -550,7 +550,7 @@ final class Decoder
                 ),
             );
         } elseif ($mode === 1) {
-            $init = $this->decodeVec($this->decodeByte(...));
+            $init = $this->decodeBytes();
             return new Data(
                 $init,
                 DataMode::Passive(),
@@ -558,7 +558,7 @@ final class Decoder
         } elseif ($mode === 2) {
             $memory = $this->decodeMemIdx();
             $offset = $this->decodeExpr();
-            $init = $this->decodeVec($this->decodeByte(...));
+            $init = $this->decodeBytes();
             return new Data(
                 $init,
                 DataMode::Active(
@@ -999,6 +999,15 @@ final class Decoder
             $result[] = $decoder();
         }
         return $result;
+    }
+
+    private function decodeBytes(): string
+    {
+        $count = $this->decodeU32();
+        if ($count <= 0) {
+            return '';
+        }
+        return $this->stream->read($count);
     }
 
     /**

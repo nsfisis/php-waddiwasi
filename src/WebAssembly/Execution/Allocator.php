@@ -155,9 +155,10 @@ final readonly class Allocator
     }
 
     /**
-     * @param list<Byte> $data
+     * @param string $data
+     *   Binary string of the data.
      */
-    private function allocData(array $data): int
+    private function allocData(string $data): int
     {
         $dataInst = new DataInst($data);
         $this->store->datas[] = $dataInst;

@@ -9,8 +9,9 @@ use FFI\CData;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\Limits;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\MemType;
 use function assert;
-use function count;
+use function ord;
 use function sprintf;
+use function strlen;
 
 final class MemInst
 {
@@ -130,17 +131,18 @@ final class MemInst
     }
 
     /**
-     * @param list<int> $data
+     * @param string $data
+     *   Binary string of the data.
      */
-    public function copyData(array $data, int $src, int $dst, int $len): void
+    public function copyData(string $data, int $src, int $dst, int $len): void
     {
         assert($len >= 0);
         assert($src >= 0);
         assert($dst >= 0);
-        assert($src + $len <= count($data));
+        assert($src + $len <= strlen($data));
         assert($dst + $len <= $this->dataSize);
         for ($i = 0; $i < $len; $i++) {
-            $this->storeByte($dst + $i, $data[$src + $i]);
+            $this->storeByte($dst + $i, ord($data[$src + $i]));
         }
     }
 

@@ -26,6 +26,7 @@ use function assert;
 use function count;
 use function is_array;
 use function is_int;
+use function strlen;
 
 final class Runtime implements ExporterInterface
 {
@@ -107,7 +108,7 @@ final class Runtime implements ExporterInterface
         foreach ($module->datas as $i => $data) {
             if ($data->mode instanceof DataModes\Active) {
                 assert($data->mode->memory === 0);
-                $n = count($data->init);
+                $n = strlen($data->init);
                 $instrs = $data->mode->offset;
                 $instrs[] = Instr::I32Const(0);
                 $instrs[] = Instr::I32Const($n);
@@ -1809,7 +1810,7 @@ final class Runtime implements ExporterInterface
         $f = $this->stack->currentFrame();
         $a = $f->module->dataAddrs[$x];
         // @phpstan-ignore-next-line
-        $this->store->datas[$a] = new DataInst([]);
+        $this->store->datas[$a] = new DataInst('');
     }
 
     private function execInstrMemoryF32Load(Instrs\Memory\F32Load $instr): void
@@ -2186,7 +2187,7 @@ final class Runtime implements ExporterInterface
         $n = NumericOps::convertS32ToU32($this->stack->popInt());
         $s = NumericOps::convertS32ToU32($this->stack->popInt());
         $d = NumericOps::convertS32ToU32($this->stack->popInt());
-        if (count($data->data) < $s + $n) {
+        if (strlen($data->data) < $s + $n) {
             throw new TrapException('memory.init: out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
         }
         if ($mem->size() < $d + $n) {
