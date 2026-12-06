@@ -21,7 +21,7 @@ final class Stack
     private ?Frame $currentFrame = null;
 
     /**
-     * @var list<int|float|Ref|Frame|Label>
+     * @var list<int|float|Ref|Frame>
      */
     private array $entries;
 
@@ -37,11 +37,6 @@ final class Stack
         $this->entries[] = $frame;
         $this->frames[] = $frame;
         $this->currentFrame = $frame;
-    }
-
-    public function pushLabel(Label $label): void
-    {
-        $this->entries[] = $label;
     }
 
     public function pushValue(int|float|Ref $val): void
@@ -144,20 +139,16 @@ final class Stack
     }
 
     /**
-     * @return list<int|float|Ref>
+     * @param int<0, max> $height
+     * @param int<0, max> $n
      */
-    public function popValuesToLabel(): array
+    public function unwind(int $height, int $n): void
     {
-        $results = [];
-        while (! $this->isEmpty()) {
-            $top = array_pop($this->entries);
-            if ($top instanceof Label) {
-                break;
-            }
-            assert(is_int($top) || is_float($top) || $top instanceof Ref);
-            $results[] = $top;
+        $len = count($this->entries) - $n - $height;
+        assert($len >= 0);
+        if ($len !== 0) {
+            array_splice($this->entries, $height, $len);
         }
-        return $results;
     }
 
     public function popEntriesToCurrentFrame(): void
@@ -168,7 +159,7 @@ final class Stack
         $this->popFrame();
     }
 
-    public function top(): int|float|Ref|Frame|Label|null
+    public function top(): int|float|Ref|Frame|null
     {
         $n = array_key_last($this->entries);
         return $n === null ? null : $this->entries[$n];
@@ -195,7 +186,7 @@ final class Stack
         return 1024;
     }
 
-    private static function getValueTypeName(int|float|Ref|Frame|Label|null $value): string
+    private static function getValueTypeName(int|float|Ref|Frame|null $value): string
     {
         return match (true) {
             $value === null => 'null',
@@ -203,7 +194,6 @@ final class Stack
             is_float($value) => 'float',
             $value instanceof Ref => 'Ref',
             $value instanceof Frame => 'Frame',
-            $value instanceof Label => 'Label',
         };
     }
 }

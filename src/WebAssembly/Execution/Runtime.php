@@ -251,8 +251,7 @@ final class Runtime implements ExporterInterface
             "wasm: {$funcAddr}",
         );
         $this->activateFrame($f);
-        $l = new Label($m);
-        $this->execInstrs($fn->code->body, $l, null);
+        $this->execInstrs($fn->code->body);
         $this->deactivateFrame($m);
     }
 
@@ -266,24 +265,6 @@ final class Runtime implements ExporterInterface
         $vals = $this->stack->popNValues($arity);
         $this->stack->popEntriesToCurrentFrame();
         for ($i = $arity - 1; $i >= 0; $i--) {
-            $this->stack->pushValue($vals[$i]);
-        }
-    }
-
-    private function activateLabel(Label $l): void
-    {
-        $this->stack->pushLabel($l);
-    }
-
-    private function deactivateLabel(?int $arity): void
-    {
-        if ($arity === null) {
-            $vals = $this->stack->popValuesToLabel();
-        } else {
-            $vals = $this->stack->popNValues($arity);
-            $this->stack->popValuesToLabel();
-        }
-        for ($i = count($vals) - 1; $i >= 0; $i--) {
             $this->stack->pushValue($vals[$i]);
         }
     }
@@ -312,28 +293,18 @@ final class Runtime implements ExporterInterface
 
     /**
      * @param list<Instr> $instrs
-     * @param ?list<int|float|Ref> $params
+     * @return ?int
+     *   Returns null if the execution reaches the end of $instrs, -1 if
+     *   "return" is executed, or the label index to branch to.
      */
-    private function execInstrs(
-        array $instrs,
-        Label $l,
-        ?array $params,
-    ): ?int {
-        $this->activateLabel($l);
-        if ($params !== null) {
-            foreach ($params as $param) {
-                $this->stack->pushValue($param);
-            }
-        }
-
-        foreach ($instrs as $i => $instr) {
+    private function execInstrs(array $instrs): ?int
+    {
+        foreach ($instrs as $instr) {
             $result = $this->execInstr($instr);
             if ($result !== null) {
                 return $result;
             }
         }
-
-        $this->deactivateLabel(null);
         return null;
     }
 
@@ -2211,21 +2182,17 @@ final class Runtime implements ExporterInterface
         $blockType = $instr->type;
         $instrs = $instr->body;
         $f = $this->stack->currentFrame();
-        $params = array_reverse($this->stack->popNValues(self::blockTypeParamCount($blockType, $f->module)));
-        $n = self::blockTypeResultCount($blockType, $f->module);
-        $l = new Label($n);
-        $result = $this->execInstrs($instrs, $l, $params);
-        if ($result === null) {
-            // Do nothing.
-        } elseif ($result === -1) {
-            return -1;
+        $height = $this->stack->count() - self::blockTypeParamCount($blockType, $f->module);
+        assert($height >= 0);
+        $result = $this->execInstrs($instrs);
+        if ($result === null || $result === -1) {
+            return $result;
         } elseif ($result === 0) {
-            $this->deactivateLabel($n);
-        } else {
-            $this->deactivateLabel(null);
-            return $result - 1;
+            $this->stack->unwind($height, self::blockTypeResultCount($blockType, $f->module));
+            return null;
         }
-        return null;
+        // Values on the stack will be cleaned up by the target block.
+        return $result - 1;
     }
 
     private function execInstrControlBr(Instrs\Control\Br $instr): int
@@ -2317,19 +2284,17 @@ final class Runtime implements ExporterInterface
         $instrs = $instr->body;
         $f = $this->stack->currentFrame();
         $m = self::blockTypeParamCount($blockType, $f->module);
-        $l = new Label($m);
+        $height = $this->stack->count() - $m;
+        assert($height >= 0);
         while (true) {
-            $params = array_reverse($this->stack->popNValues($m));
-            $result = $this->execInstrs($instrs, $l, $params);
-            if ($result === null) {
-                return null;
-            } elseif ($result === -1) {
-                return -1;
+            $result = $this->execInstrs($instrs);
+            if ($result === null || $result === -1) {
+                return $result;
             } elseif ($result === 0) {
-                $this->deactivateLabel($m);
+                $this->stack->unwind($height, $m);
                 continue;
             }
-            $this->deactivateLabel(null);
+            // Values on the stack will be cleaned up by the target block.
             return $result - 1;
         }
     }
