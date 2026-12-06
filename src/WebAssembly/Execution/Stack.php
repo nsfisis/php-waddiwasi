@@ -14,16 +14,19 @@ use function is_int;
 final class Stack
 {
     /**
+     * @internal This property is public only for performance;  Use the methods
+     * instead.
+     *
+     * @var list<int|float|Ref|Frame>
+     */
+    public array $entries;
+
+    /**
      * @var list<Frame>
      */
     private array $frames = [];
 
     private ?Frame $currentFrame = null;
-
-    /**
-     * @var list<int|float|Ref|Frame>
-     */
-    private array $entries;
 
     public function __construct()
     {
