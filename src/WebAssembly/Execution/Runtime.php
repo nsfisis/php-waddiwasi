@@ -13,7 +13,6 @@ use Nsfisis\Waddiwasi\WebAssembly\Structure\Instructions\Instrs\Control\BlockTyp
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Modules\DataModes;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Modules\ElemModes;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Modules\Module;
-use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\FuncType;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\Limits;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\TableType;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\ValType;
@@ -2212,9 +2211,8 @@ final class Runtime implements ExporterInterface
         $blockType = $instr->type;
         $instrs = $instr->body;
         $f = $this->stack->currentFrame();
-        $bt = self::expandBlockType($blockType, $f->module);
-        $params = array_reverse($this->stack->popNValues(count($bt->params)));
-        $n = count($bt->results);
+        $params = array_reverse($this->stack->popNValues(self::blockTypeParamCount($blockType, $f->module)));
+        $n = self::blockTypeResultCount($blockType, $f->module);
         $l = new Label($n);
         $result = $this->execInstrs($instrs, $l, $params);
         if ($result === null) {
@@ -2318,8 +2316,7 @@ final class Runtime implements ExporterInterface
         $blockType = $instr->type;
         $instrs = $instr->body;
         $f = $this->stack->currentFrame();
-        $bt = self::expandBlockType($blockType, $f->module);
-        $m = count($bt->params);
+        $m = self::blockTypeParamCount($blockType, $f->module);
         $l = new Label($m);
         while (true) {
             $params = array_reverse($this->stack->popNValues($m));
@@ -2392,17 +2389,29 @@ final class Runtime implements ExporterInterface
         };
     }
 
-    private static function expandBlockType(BlockType $bt, ModuleInst $module): FuncType
+    /**
+     * @return int<0, max>
+     */
+    private static function blockTypeParamCount(BlockType $bt, ModuleInst $module): int
     {
         if ($bt instanceof BlockTypes\TypeIdx) {
-            return $module->types[$bt->inner];
+            return count($module->types[$bt->inner]->params);
         } elseif ($bt instanceof BlockTypes\ValType) {
-            $t = $bt->inner;
-            return new FuncType(
-                [],
-                $t === null ? [] : [$t],
-            );
+            return 0;
         }
-        throw new RuntimeException('expand(): invalid blocktype');
+        throw new RuntimeException('blockTypeParamCount(): invalid blocktype');
+    }
+
+    /**
+     * @return int<0, max>
+     */
+    private static function blockTypeResultCount(BlockType $bt, ModuleInst $module): int
+    {
+        if ($bt instanceof BlockTypes\TypeIdx) {
+            return count($module->types[$bt->inner]->results);
+        } elseif ($bt instanceof BlockTypes\ValType) {
+            return $bt->inner === null ? 0 : 1;
+        }
+        throw new RuntimeException('blockTypeResultCount(): invalid blocktype');
     }
 }
