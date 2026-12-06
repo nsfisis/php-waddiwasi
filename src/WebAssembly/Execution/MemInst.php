@@ -9,9 +9,9 @@ use FFI\CData;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\Limits;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\MemType;
 use function assert;
-use function ord;
 use function sprintf;
 use function strlen;
+use function substr;
 
 final class MemInst
 {
@@ -141,9 +141,11 @@ final class MemInst
         assert($dst >= 0);
         assert($src + $len <= strlen($data));
         assert($dst + $len <= $this->dataSize);
-        for ($i = 0; $i < $len; $i++) {
-            $this->storeByte($dst + $i, ord($data[$src + $i]));
+        if ($len === 0) {
+            return;
         }
+        // @phpstan-ignore-next-line
+        FFI::memcpy($this->dataU8 + $dst, substr($data, $src, $len), $len);
     }
 
     public function memcpy(int $dst, int $src, int $len): void
