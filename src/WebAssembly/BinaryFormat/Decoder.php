@@ -52,10 +52,16 @@ final class Decoder
 
     public function decode(): Module
     {
+        $gcEnabled = gc_enabled();
+        gc_disable();
         try {
             return $this->doDecode();
         } catch (UnexpectedEofException $e) {
             throw new InvalidBinaryFormatException('eof', previous: $e);
+        } finally {
+            if ($gcEnabled) {
+                gc_enable();
+            }
         }
     }
 
