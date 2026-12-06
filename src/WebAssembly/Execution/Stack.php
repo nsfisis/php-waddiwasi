@@ -34,24 +34,24 @@ final class Stack
         if ($this->getCallStackLimit() <= count($this->frames)) {
             throw new StackOverflowException();
         }
-        $this->push($frame);
+        $this->entries[] = $frame;
         $this->frames[] = $frame;
         $this->currentFrame = $frame;
     }
 
     public function pushLabel(Label $label): void
     {
-        $this->push($label);
+        $this->entries[] = $label;
     }
 
     public function pushValue(int|float|Ref $val): void
     {
-        $this->push($val);
+        $this->entries[] = $val;
     }
 
     public function pushBool(bool $value): void
     {
-        $this->pushValue((int) $value);
+        $this->entries[] = (int) $value;
     }
 
     /**
@@ -81,7 +81,7 @@ final class Stack
 
     public function popFrame(): Frame
     {
-        $result = $this->pop();
+        $result = array_pop($this->entries);
         assert($result instanceof Frame);
         array_pop($this->frames);
         if (count($this->frames) === 0) {
@@ -94,7 +94,7 @@ final class Stack
 
     public function popValue(): int|float|Ref
     {
-        $result = $this->pop();
+        $result = array_pop($this->entries);
         assert(
             is_int($result) || is_float($result) || $result instanceof Ref,
             'Expected a value on the stack, but got ' . gettype($result),
@@ -109,14 +109,19 @@ final class Stack
     {
         $results = [];
         for ($i = 0; $i < $n; $i++) {
-            $results[] = $this->popValue();
+            $v = array_pop($this->entries);
+            assert(
+                is_int($v) || is_float($v) || $v instanceof Ref,
+                'Expected a value on the stack, but got ' . gettype($v),
+            );
+            $results[] = $v;
         }
         return $results;
     }
 
     public function popInt(): int
     {
-        $v = $this->popValue();
+        $v = array_pop($this->entries);
         assert(is_int($v), 'Expected an int on top of the stack, but got ' . self::getValueTypeName($v));
         return $v;
     }
@@ -126,14 +131,14 @@ final class Stack
      */
     public function popFloat(): float
     {
-        $v = $this->popValue();
+        $v = array_pop($this->entries);
         assert(is_float($v), 'Expected a float on top of the stack, but got ' . self::getValueTypeName($v));
         return $v;
     }
 
     public function popRef(): Ref
     {
-        $v = $this->popValue();
+        $v = array_pop($this->entries);
         assert($v instanceof Ref, 'Expected a Ref on top of the stack, but got ' . self::getValueTypeName($v));
         return $v;
     }
@@ -145,7 +150,7 @@ final class Stack
     {
         $results = [];
         while (! $this->isEmpty()) {
-            $top = $this->pop();
+            $top = array_pop($this->entries);
             if ($top instanceof Label) {
                 break;
             }
@@ -158,7 +163,7 @@ final class Stack
     public function popEntriesToCurrentFrame(): void
     {
         while (! $this->isEmpty() && ! $this->top() instanceof Frame) {
-            $this->pop();
+            array_pop($this->entries);
         }
         $this->popFrame();
     }
@@ -188,16 +193,6 @@ final class Stack
     public function getCallStackLimit(): int
     {
         return 1024;
-    }
-
-    private function push(int|float|Ref|Frame|Label $entry): void
-    {
-        $this->entries[] = $entry;
-    }
-
-    private function pop(): int|float|Ref|Frame|Label|null
-    {
-        return array_pop($this->entries);
     }
 
     private static function getValueTypeName(int|float|Ref|Frame|Label|null $value): string
