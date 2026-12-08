@@ -13,7 +13,6 @@ use Nsfisis\Waddiwasi\WebAssembly\Structure\Instructions\Instrs\Control\BlockTyp
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Modules\DataModes;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Modules\ElemModes;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Modules\Module;
-use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\FuncType;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\Limits;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\TableType;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\ValType;
@@ -25,7 +24,9 @@ use function array_slice;
 use function assert;
 use function count;
 use function is_array;
+use function is_float;
 use function is_int;
+use function strlen;
 
 final class Runtime implements ExporterInterface
 {
@@ -107,7 +108,7 @@ final class Runtime implements ExporterInterface
         foreach ($module->datas as $i => $data) {
             if ($data->mode instanceof DataModes\Active) {
                 assert($data->mode->memory === 0);
-                $n = count($data->init);
+                $n = strlen($data->init);
                 $instrs = $data->mode->offset;
                 $instrs[] = Instr::I32Const(0);
                 $instrs[] = Instr::I32Const($n);
@@ -251,8 +252,7 @@ final class Runtime implements ExporterInterface
             "wasm: {$funcAddr}",
         );
         $this->activateFrame($f);
-        $l = new Label($m);
-        $this->execInstrs($fn->code->body, $l, null);
+        $this->execInstrs($fn->code->body);
         $this->deactivateFrame($m);
     }
 
@@ -266,24 +266,6 @@ final class Runtime implements ExporterInterface
         $vals = $this->stack->popNValues($arity);
         $this->stack->popEntriesToCurrentFrame();
         for ($i = $arity - 1; $i >= 0; $i--) {
-            $this->stack->pushValue($vals[$i]);
-        }
-    }
-
-    private function activateLabel(Label $l): void
-    {
-        $this->stack->pushLabel($l);
-    }
-
-    private function deactivateLabel(?int $arity): void
-    {
-        if ($arity === null) {
-            $vals = $this->stack->popValuesToLabel();
-        } else {
-            $vals = $this->stack->popNValues($arity);
-            $this->stack->popValuesToLabel();
-        }
-        for ($i = count($vals) - 1; $i >= 0; $i--) {
             $this->stack->pushValue($vals[$i]);
         }
     }
@@ -312,28 +294,374 @@ final class Runtime implements ExporterInterface
 
     /**
      * @param list<Instr> $instrs
-     * @param ?list<int|float|Ref> $params
+     * @return ?int
+     *   Returns null if the execution reaches the end of $instrs, -1 if
+     *   "return" is executed, or the label index to branch to.
      */
-    private function execInstrs(
-        array $instrs,
-        Label $l,
-        ?array $params,
-    ): ?int {
-        $this->activateLabel($l);
-        if ($params !== null) {
-            foreach ($params as $param) {
-                $this->stack->pushValue($param);
+    private function execInstrs(array $instrs): ?int
+    {
+        $stack = $this->stack;
+        $f = $stack->currentFrame();
+        $mem = null;
+        foreach ($instrs as $instr) {
+            // Instructions that are executed very frequently are handled
+            // inline here to avoid the overhead of function calls.
+            //
+            // Not all instructions are inlined because inlining all of them
+            // made the execution slower (measured by examples/php-on-wasm).
+            //
+            // i64 arithmetic, bitwise and comparison operations are not
+            // inlined because the address space is 32-bit and thus i32
+            // operations are much more common than i64 ones.
+            switch ($instr::class) {
+                case Instrs\Variable\LocalGet::class:
+                    $stack->entries[] = $f->locals[$instr->var] ?? throw new RuntimeException("local.get: local {$instr->var} not found in [{$f->debugName}]");
+                    break;
+                case Instrs\Variable\LocalSet::class:
+                    $v = array_pop($stack->entries);
+                    assert($v !== null);
+                    // @phpstan-ignore-next-line
+                    $f->locals[$instr->var] = $v;
+                    break;
+                case Instrs\Variable\LocalTee::class:
+                    $v = $stack->entries[count($stack->entries) - 1];
+                    // @phpstan-ignore-next-line
+                    $f->locals[$instr->var] = $v;
+                    break;
+                case Instrs\Variable\GlobalGet::class:
+                    $stack->entries[] = $this->store->globals[$f->module->globalAddrs[$instr->var]]->value;
+                    break;
+                case Instrs\Variable\GlobalSet::class:
+                    $v = array_pop($stack->entries);
+                    assert(is_int($v) || is_float($v) || $v instanceof Ref);
+                    $this->store->globals[$f->module->globalAddrs[$instr->var]]->value = $v;
+                    break;
+                case Instrs\Numeric\I32Const::class:
+                    $stack->entries[] = $instr->value;
+                    break;
+                case Instrs\Numeric\I64Const::class:
+                    $stack->entries[] = $instr->value;
+                    break;
+                case Instrs\Control\BrIf::class:
+                    if (array_pop($stack->entries) !== 0) {
+                        return $instr->label;
+                    }
+                    break;
+                case Instrs\Memory\I32Load::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI32_s32(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I32Load8S::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI32_s8(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I32Load8U::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI32_u8(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I32Load16S::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI32_s16(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I32Load16U::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI32_u16(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I64Load::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI64_s64(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I64Load8S::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI64_s8(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I64Load8U::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI64_u8(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I64Load16S::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI64_s16(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I64Load16U::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI64_u16(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I64Load32S::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI64_s32(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I64Load32U::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $i = array_pop($stack->entries);
+                    assert(is_int($i));
+                    $c = $mem->loadI64_u32(($i & 0xFFFFFFFF) + $instr->offset);
+                    if ($c === null) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    $stack->entries[] = $c;
+                    break;
+                case Instrs\Memory\I32Store::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $c = array_pop($stack->entries);
+                    $i = array_pop($stack->entries);
+                    assert(is_int($c) && is_int($i));
+                    if (! $mem->storeI32_s32(($i & 0xFFFFFFFF) + $instr->offset, $c)) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    break;
+                case Instrs\Memory\I32Store8::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $c = array_pop($stack->entries);
+                    $i = array_pop($stack->entries);
+                    assert(is_int($c) && is_int($i));
+                    if (! $mem->storeI32_s8(($i & 0xFFFFFFFF) + $instr->offset, $c)) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    break;
+                case Instrs\Memory\I32Store16::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $c = array_pop($stack->entries);
+                    $i = array_pop($stack->entries);
+                    assert(is_int($c) && is_int($i));
+                    if (! $mem->storeI32_s16(($i & 0xFFFFFFFF) + $instr->offset, $c)) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    break;
+                case Instrs\Memory\I64Store::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $c = array_pop($stack->entries);
+                    $i = array_pop($stack->entries);
+                    assert(is_int($c) && is_int($i));
+                    if (! $mem->storeI64_s64(($i & 0xFFFFFFFF) + $instr->offset, $c)) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    break;
+                case Instrs\Memory\I64Store8::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $c = array_pop($stack->entries);
+                    $i = array_pop($stack->entries);
+                    assert(is_int($c) && is_int($i));
+                    if (! $mem->storeI64_s8(($i & 0xFFFFFFFF) + $instr->offset, $c)) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    break;
+                case Instrs\Memory\I64Store16::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $c = array_pop($stack->entries);
+                    $i = array_pop($stack->entries);
+                    assert(is_int($c) && is_int($i));
+                    if (! $mem->storeI64_s16(($i & 0xFFFFFFFF) + $instr->offset, $c)) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    break;
+                case Instrs\Memory\I64Store32::class:
+                    $mem ??= $this->store->mems[$f->module->memAddrs[0]];
+                    $c = array_pop($stack->entries);
+                    $i = array_pop($stack->entries);
+                    assert(is_int($c) && is_int($i));
+                    if (! $mem->storeI64_s32(($i & 0xFFFFFFFF) + $instr->offset, $c)) {
+                        throw new TrapException($instr::opName() . ': out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
+                    }
+                    break;
+                case Instrs\Control\Block::class:
+                    $result = $this->execInstrControlBlock($instr);
+                    if ($result !== null) {
+                        return $result;
+                    }
+                    break;
+                case Instrs\Numeric\I32Eqz::class:
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x));
+                    $stack->entries[] = (int) ($x === 0);
+                    break;
+                case Instrs\Numeric\I32Add::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = ((($x + $y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000;
+                    break;
+                case Instrs\Numeric\I32Sub::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = ((($x - $y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000;
+                    break;
+                case Instrs\Numeric\I32Mul::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = ((($x * $y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000;
+                    break;
+                case Instrs\Numeric\I32And::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = $x & $y;
+                    break;
+                case Instrs\Numeric\I32Or::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = $x | $y;
+                    break;
+                case Instrs\Numeric\I32Xor::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = $x ^ $y;
+                    break;
+                case Instrs\Numeric\I32Shl::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = ((($x << ($y & 31)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000;
+                    break;
+                case Instrs\Numeric\I32ShrS::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = $x >> ($y & 31);
+                    break;
+                case Instrs\Numeric\I32ShrU::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (((($x & 0xFFFFFFFF) >> ($y & 31)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000;
+                    break;
+                case Instrs\Numeric\I32Eq::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) ($x === $y);
+                    break;
+                case Instrs\Numeric\I32Ne::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) ($x !== $y);
+                    break;
+                case Instrs\Numeric\I32LtS::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) ($x < $y);
+                    break;
+                case Instrs\Numeric\I32GtS::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) ($x > $y);
+                    break;
+                case Instrs\Numeric\I32LeS::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) ($x <= $y);
+                    break;
+                case Instrs\Numeric\I32GeS::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) ($x >= $y);
+                    break;
+                case Instrs\Numeric\I32LtU::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) (($x & 0xFFFFFFFF) < ($y & 0xFFFFFFFF));
+                    break;
+                case Instrs\Numeric\I32GtU::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) (($x & 0xFFFFFFFF) > ($y & 0xFFFFFFFF));
+                    break;
+                case Instrs\Numeric\I32LeU::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) (($x & 0xFFFFFFFF) <= ($y & 0xFFFFFFFF));
+                    break;
+                case Instrs\Numeric\I32GeU::class:
+                    $y = array_pop($stack->entries);
+                    $x = array_pop($stack->entries);
+                    assert(is_int($x) && is_int($y));
+                    $stack->entries[] = (int) (($x & 0xFFFFFFFF) >= ($y & 0xFFFFFFFF));
+                    break;
+                default:
+                    $result = $this->execInstr($instr);
+                    if ($result !== null) {
+                        return $result;
+                    }
             }
         }
-
-        foreach ($instrs as $i => $instr) {
-            $result = $this->execInstr($instr);
-            if ($result !== null) {
-                return $result;
-            }
-        }
-
-        $this->deactivateLabel(null);
         return null;
     }
 
@@ -1809,7 +2137,7 @@ final class Runtime implements ExporterInterface
         $f = $this->stack->currentFrame();
         $a = $f->module->dataAddrs[$x];
         // @phpstan-ignore-next-line
-        $this->store->datas[$a] = new DataInst([]);
+        $this->store->datas[$a] = new DataInst('');
     }
 
     private function execInstrMemoryF32Load(Instrs\Memory\F32Load $instr): void
@@ -2186,7 +2514,7 @@ final class Runtime implements ExporterInterface
         $n = NumericOps::convertS32ToU32($this->stack->popInt());
         $s = NumericOps::convertS32ToU32($this->stack->popInt());
         $d = NumericOps::convertS32ToU32($this->stack->popInt());
-        if (count($data->data) < $s + $n) {
+        if (strlen($data->data) < $s + $n) {
             throw new TrapException('memory.init: out of bounds', trapKind: TrapKind::OutOfBoundsMemoryAccess);
         }
         if ($mem->size() < $d + $n) {
@@ -2211,22 +2539,17 @@ final class Runtime implements ExporterInterface
         $blockType = $instr->type;
         $instrs = $instr->body;
         $f = $this->stack->currentFrame();
-        $bt = self::expandBlockType($blockType, $f->module);
-        $params = array_reverse($this->stack->popNValues(count($bt->params)));
-        $n = count($bt->results);
-        $l = new Label($n);
-        $result = $this->execInstrs($instrs, $l, $params);
-        if ($result === null) {
-            // Do nothing.
-        } elseif ($result === -1) {
-            return -1;
+        $height = $this->stack->count() - self::blockTypeParamCount($blockType, $f->module);
+        assert($height >= 0);
+        $result = $this->execInstrs($instrs);
+        if ($result === null || $result === -1) {
+            return $result;
         } elseif ($result === 0) {
-            $this->deactivateLabel($n);
-        } else {
-            $this->deactivateLabel(null);
-            return $result - 1;
+            $this->stack->unwind($height, self::blockTypeResultCount($blockType, $f->module));
+            return null;
         }
-        return null;
+        // Values on the stack will be cleaned up by the target block.
+        return $result - 1;
     }
 
     private function execInstrControlBr(Instrs\Control\Br $instr): int
@@ -2317,21 +2640,18 @@ final class Runtime implements ExporterInterface
         $blockType = $instr->type;
         $instrs = $instr->body;
         $f = $this->stack->currentFrame();
-        $bt = self::expandBlockType($blockType, $f->module);
-        $m = count($bt->params);
-        $l = new Label($m);
+        $m = self::blockTypeParamCount($blockType, $f->module);
+        $height = $this->stack->count() - $m;
+        assert($height >= 0);
         while (true) {
-            $params = array_reverse($this->stack->popNValues($m));
-            $result = $this->execInstrs($instrs, $l, $params);
-            if ($result === null) {
-                return null;
-            } elseif ($result === -1) {
-                return -1;
+            $result = $this->execInstrs($instrs);
+            if ($result === null || $result === -1) {
+                return $result;
             } elseif ($result === 0) {
-                $this->deactivateLabel($m);
+                $this->stack->unwind($height, $m);
                 continue;
             }
-            $this->deactivateLabel(null);
+            // Values on the stack will be cleaned up by the target block.
             return $result - 1;
         }
     }
@@ -2391,17 +2711,29 @@ final class Runtime implements ExporterInterface
         };
     }
 
-    private static function expandBlockType(BlockType $bt, ModuleInst $module): FuncType
+    /**
+     * @return int<0, max>
+     */
+    private static function blockTypeParamCount(BlockType $bt, ModuleInst $module): int
     {
         if ($bt instanceof BlockTypes\TypeIdx) {
-            return $module->types[$bt->inner];
+            return count($module->types[$bt->inner]->params);
         } elseif ($bt instanceof BlockTypes\ValType) {
-            $t = $bt->inner;
-            return new FuncType(
-                [],
-                $t === null ? [] : [$t],
-            );
+            return 0;
         }
-        throw new RuntimeException('expand(): invalid blocktype');
+        throw new RuntimeException('blockTypeParamCount(): invalid blocktype');
+    }
+
+    /**
+     * @return int<0, max>
+     */
+    private static function blockTypeResultCount(BlockType $bt, ModuleInst $module): int
+    {
+        if ($bt instanceof BlockTypes\TypeIdx) {
+            return count($module->types[$bt->inner]->results);
+        } elseif ($bt instanceof BlockTypes\ValType) {
+            return $bt->inner === null ? 0 : 1;
+        }
+        throw new RuntimeException('blockTypeResultCount(): invalid blocktype');
     }
 }

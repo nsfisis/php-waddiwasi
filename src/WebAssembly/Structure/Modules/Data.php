@@ -7,10 +7,11 @@ namespace Nsfisis\Waddiwasi\WebAssembly\Structure\Modules;
 final readonly class Data
 {
     /**
-     * @param list<Byte> $init
+     * @param string $init
+     *   Binary string of the initial data.
      */
     public function __construct(
-        public array $init,
+        public string $init,
         public DataMode $mode,
     ) {
     }

@@ -9,8 +9,9 @@ use FFI\CData;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\Limits;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\MemType;
 use function assert;
-use function count;
 use function sprintf;
+use function strlen;
+use function substr;
 
 final class MemInst
 {
@@ -96,7 +97,7 @@ final class MemInst
 
     public function nPages(): int
     {
-        return $this->size() / self::PAGE_SIZE;
+        return $this->dataSize / self::PAGE_SIZE;
     }
 
     /**
@@ -117,7 +118,7 @@ final class MemInst
         }
         $this->type = new MemType($limits);
 
-        $originalSize = $this->size();
+        $originalSize = $this->dataSize;
         // @phpstan-ignore-next-line
         $originalData = $this->ffi->new("uint8_t[{$originalSize}+8]");
         FFI::memcpy($originalData, $this->dataU8, $originalSize);
@@ -130,18 +131,21 @@ final class MemInst
     }
 
     /**
-     * @param list<int> $data
+     * @param string $data
+     *   Binary string of the data.
      */
-    public function copyData(array $data, int $src, int $dst, int $len): void
+    public function copyData(string $data, int $src, int $dst, int $len): void
     {
         assert($len >= 0);
         assert($src >= 0);
         assert($dst >= 0);
-        assert($src + $len <= count($data));
-        assert($dst + $len <= $this->size());
-        for ($i = 0; $i < $len; $i++) {
-            $this->storeByte($dst + $i, $data[$src + $i]);
+        assert($src + $len <= strlen($data));
+        assert($dst + $len <= $this->dataSize);
+        if ($len === 0) {
+            return;
         }
+        // @phpstan-ignore-next-line
+        FFI::memcpy($this->dataU8 + $dst, substr($data, $src, $len), $len);
     }
 
     public function memcpy(int $dst, int $src, int $len): void
@@ -149,8 +153,8 @@ final class MemInst
         assert($len >= 0);
         assert($src >= 0);
         assert($dst >= 0);
-        assert($src + $len <= $this->size());
-        assert($dst + $len <= $this->size());
+        assert($src + $len <= $this->dataSize);
+        assert($dst + $len <= $this->dataSize);
         if ($src === $dst || $len === 0) {
             return;
         }
@@ -167,7 +171,7 @@ final class MemInst
     {
         assert($len >= 0);
         assert($dst >= 0);
-        assert($dst + $len <= $this->size());
+        assert($dst + $len <= $this->dataSize);
         for ($i = 0; $i < $len; $i++) {
             $this->storeI32_s8($dst + $i, $c);
         }
@@ -178,7 +182,7 @@ final class MemInst
      */
     public function loadI32_s8(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 1) {
+        if ($this->dataSize < $ptr + 1) {
             return null;
         }
         /** @var S8 $c */
@@ -192,7 +196,7 @@ final class MemInst
      */
     public function loadI32_u8(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 1) {
+        if ($this->dataSize < $ptr + 1) {
             return null;
         }
         /** @var U8 $c */
@@ -206,7 +210,7 @@ final class MemInst
      */
     public function loadI32_s16(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 2) {
+        if ($this->dataSize < $ptr + 2) {
             return null;
         }
         /** @var S16 $c */
@@ -220,7 +224,7 @@ final class MemInst
      */
     public function loadI32_u16(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 2) {
+        if ($this->dataSize < $ptr + 2) {
             return null;
         }
         /** @var U16 $c */
@@ -234,7 +238,7 @@ final class MemInst
      */
     public function loadI32_s32(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 4) {
+        if ($this->dataSize < $ptr + 4) {
             return null;
         }
         /** @var S32 $c */
@@ -248,7 +252,7 @@ final class MemInst
      */
     public function loadI64_s8(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 1) {
+        if ($this->dataSize < $ptr + 1) {
             return null;
         }
         /** @var S8 $c */
@@ -262,7 +266,7 @@ final class MemInst
      */
     public function loadI64_u8(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 1) {
+        if ($this->dataSize < $ptr + 1) {
             return null;
         }
         /** @var U8 $c */
@@ -276,7 +280,7 @@ final class MemInst
      */
     public function loadI64_s16(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 2) {
+        if ($this->dataSize < $ptr + 2) {
             return null;
         }
         /** @var S16 $c */
@@ -290,7 +294,7 @@ final class MemInst
      */
     public function loadI64_u16(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 2) {
+        if ($this->dataSize < $ptr + 2) {
             return null;
         }
         /** @var U16 $c */
@@ -304,7 +308,7 @@ final class MemInst
      */
     public function loadI64_s32(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 4) {
+        if ($this->dataSize < $ptr + 4) {
             return null;
         }
         /** @var S32 $c */
@@ -318,7 +322,7 @@ final class MemInst
      */
     public function loadI64_u32(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 4) {
+        if ($this->dataSize < $ptr + 4) {
             return null;
         }
         /** @var U32 $c */
@@ -332,7 +336,7 @@ final class MemInst
      */
     public function loadI64_s64(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 8) {
+        if ($this->dataSize < $ptr + 8) {
             return null;
         }
         /** @var S64 $c */
@@ -346,7 +350,7 @@ final class MemInst
      */
     public function loadF32(int $ptr): ?float
     {
-        if ($this->size() < $ptr + 4) {
+        if ($this->dataSize < $ptr + 4) {
             return null;
         }
         // f32 cannot be loaded directly from memory because PHP handles NaN
@@ -361,7 +365,7 @@ final class MemInst
      */
     public function loadF64(int $ptr): ?float
     {
-        if ($this->size() < $ptr + 8) {
+        if ($this->dataSize < $ptr + 8) {
             return null;
         }
         /** @var F64 $x */
@@ -371,7 +375,7 @@ final class MemInst
 
     public function loadByte(int $ptr): ?int
     {
-        if ($this->size() < $ptr + 1) {
+        if ($this->dataSize < $ptr + 1) {
             return null;
         }
         /** @var U8 $c */
@@ -381,7 +385,7 @@ final class MemInst
 
     public function storeByte(int $ptr, int $c): bool
     {
-        if ($this->size() < $ptr + 1) {
+        if ($this->dataSize < $ptr + 1) {
             return false;
         }
         $this->dataU8[$ptr] = $c;
@@ -393,7 +397,7 @@ final class MemInst
      */
     public function storeI32_s8(int $ptr, int $c): bool
     {
-        if ($this->size() < $ptr + 1) {
+        if ($this->dataSize < $ptr + 1) {
             return false;
         }
         $this->dataS8[$ptr] = $c;
@@ -405,7 +409,7 @@ final class MemInst
      */
     public function storeI32_s16(int $ptr, int $c): bool
     {
-        if ($this->size() < $ptr + 2) {
+        if ($this->dataSize < $ptr + 2) {
             return false;
         }
         $this->dataS16($ptr)[$ptr >> 1] = $c;
@@ -417,7 +421,7 @@ final class MemInst
      */
     public function storeI32_s32(int $ptr, int $c): bool
     {
-        if ($this->size() < $ptr + 4) {
+        if ($this->dataSize < $ptr + 4) {
             return false;
         }
         $this->dataS32($ptr)[$ptr >> 2] = $c;
@@ -429,7 +433,7 @@ final class MemInst
      */
     public function storeI64_s8(int $ptr, int $c): bool
     {
-        if ($this->size() < $ptr + 1) {
+        if ($this->dataSize < $ptr + 1) {
             return false;
         }
         $this->dataS8[$ptr] = $c;
@@ -441,7 +445,7 @@ final class MemInst
      */
     public function storeI64_s16(int $ptr, int $c): bool
     {
-        if ($this->size() < $ptr + 2) {
+        if ($this->dataSize < $ptr + 2) {
             return false;
         }
         $this->dataS16($ptr)[$ptr >> 1] = $c;
@@ -453,7 +457,7 @@ final class MemInst
      */
     public function storeI64_s32(int $ptr, int $c): bool
     {
-        if ($this->size() < $ptr + 4) {
+        if ($this->dataSize < $ptr + 4) {
             return false;
         }
         $this->dataS32($ptr)[$ptr >> 2] = $c;
@@ -465,7 +469,7 @@ final class MemInst
      */
     public function storeI64_s64(int $ptr, int $c): bool
     {
-        if ($this->size() < $ptr + 8) {
+        if ($this->dataSize < $ptr + 8) {
             return false;
         }
         $this->dataS64($ptr)[$ptr >> 3] = $c;
@@ -477,7 +481,7 @@ final class MemInst
      */
     public function storeF32(int $ptr, float $c): bool
     {
-        if ($this->size() < $ptr + 4) {
+        if ($this->dataSize < $ptr + 4) {
             return false;
         }
         // f32 cannot be stored directly in memory because PHP handles NaN
@@ -491,7 +495,7 @@ final class MemInst
      */
     public function storeF64(int $ptr, float $c): bool
     {
-        if ($this->size() < $ptr + 8) {
+        if ($this->dataSize < $ptr + 8) {
             return false;
         }
         $this->dataF64($ptr)[$ptr >> 3] = $c;

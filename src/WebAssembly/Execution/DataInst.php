@@ -7,10 +7,11 @@ namespace Nsfisis\Waddiwasi\WebAssembly\Execution;
 final readonly class DataInst
 {
     /**
-     * @param list<Byte> $data
+     * @param string $data
+     *   Binary string of the data.
      */
     public function __construct(
-        public array $data,
+        public string $data,
     ) {
     }
 }

@@ -52,10 +52,16 @@ final class Decoder
 
     public function decode(): Module
     {
+        $gcEnabled = gc_enabled();
+        gc_disable();
         try {
             return $this->doDecode();
         } catch (UnexpectedEofException $e) {
             throw new InvalidBinaryFormatException('eof', previous: $e);
+        } finally {
+            if ($gcEnabled) {
+                gc_enable();
+            }
         }
     }
 
@@ -541,7 +547,7 @@ final class Decoder
         $mode = $this->decodeU32();
         if ($mode === 0) {
             $offset = $this->decodeExpr();
-            $init = $this->decodeVec($this->decodeByte(...));
+            $init = $this->decodeBytes();
             return new Data(
                 $init,
                 DataMode::Active(
@@ -550,7 +556,7 @@ final class Decoder
                 ),
             );
         } elseif ($mode === 1) {
-            $init = $this->decodeVec($this->decodeByte(...));
+            $init = $this->decodeBytes();
             return new Data(
                 $init,
                 DataMode::Passive(),
@@ -558,7 +564,7 @@ final class Decoder
         } elseif ($mode === 2) {
             $memory = $this->decodeMemIdx();
             $offset = $this->decodeExpr();
-            $init = $this->decodeVec($this->decodeByte(...));
+            $init = $this->decodeBytes();
             return new Data(
                 $init,
                 DataMode::Active(
@@ -668,7 +674,7 @@ final class Decoder
      */
     private function decodeExpr(): array
     {
-        return $this->decodeInstrsUntil([Instrs\Control\End::class])[0];
+        return $this->decodeInstrsUntilEnd()[0];
     }
 
     private function decodeInstr(): Instr
@@ -685,19 +691,19 @@ final class Decoder
             case 0x01: return Instr::Nop();
             case 0x02:
                 $blockType = $this->decodeBlockType();
-                $body = $this->decodeInstrsUntil([Instrs\Control\End::class])[0];
+                $body = $this->decodeInstrsUntilEnd()[0];
                 return Instr::Block($blockType, $body);
             case 0x03:
                 $blockType = $this->decodeBlockType();
-                $body = $this->decodeInstrsUntil([Instrs\Control\End::class])[0];
+                $body = $this->decodeInstrsUntilEnd()[0];
                 return Instr::Loop($blockType, $body);
             case 0x04:
                 $blockType = $this->decodeBlockType();
-                [$thenBody, $delimiter] = $this->decodeInstrsUntil([Instrs\Control\End::class, Instrs\Control\Else_::class]);
+                [$thenBody, $delimiter] = $this->decodeInstrsUntilEnd(allowElse: true);
                 if ($delimiter instanceof Instrs\Control\End) {
                     return Instr::If_($blockType, $thenBody, []);
                 }
-                $elseBody = $this->decodeInstrsUntil([Instrs\Control\End::class])[0];
+                $elseBody = $this->decodeInstrsUntilEnd()[0];
                 return Instr::If_($blockType, $thenBody, $elseBody);
             case 0x05: return Instr::Else_();
             case 0x0B: return Instr::End();
@@ -971,15 +977,17 @@ final class Decoder
     }
 
     /**
-     * @param list<class-string<Instr>> $delimiters
+     * Decodes instructions until "end" (or "else" if $allowElse is true).
+     *
      * @return array{0: list<Instr>, 1: Instr}
+     *   The decoded instructions and the delimiter.
      */
-    private function decodeInstrsUntil(array $delimiters): array
+    private function decodeInstrsUntilEnd(bool $allowElse = false): array
     {
         $result = [];
         while (true) {
             $instr = $this->decodeInstr();
-            if (in_array($instr::class, $delimiters, true)) {
+            if ($instr instanceof Instrs\Control\End || ($allowElse && $instr instanceof Instrs\Control\Else_)) {
                 return [$result, $instr];
             }
             $result[] = $instr;
@@ -999,6 +1007,15 @@ final class Decoder
             $result[] = $decoder();
         }
         return $result;
+    }
+
+    private function decodeBytes(): string
+    {
+        $count = $this->decodeU32();
+        if ($count <= 0) {
+            return '';
+        }
+        return $this->stream->read($count);
     }
 
     /**
