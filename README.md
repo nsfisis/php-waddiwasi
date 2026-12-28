@@ -14,6 +14,12 @@ It is partially compatible with the WebAssembly specification version 2.0.
 $ composer example:hello-world
 ```
 
+The same program written in the text format (`.wat`) can also be executed without converting it to the binary format.
+
+```
+$ composer example:hello-world-wat
+```
+
 
 ### PHP on Wasm
 

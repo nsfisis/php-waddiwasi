@@ -1,4 +1,3 @@
-* Support text format (.wat)
 * Provide sane bindings to PHP
 * Write PHPDoc for public APIs
 * Provide high-level APIs
