@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class StartTest extends SpecTestsuiteBase
 {
@@ -176,8 +175,12 @@ final class StartTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed19(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'start.9.wat',
+            text: 'multiple start sections',
+            line: 103,
+        );
     }
 }

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class LoadTest extends SpecTestsuiteBase
 {
@@ -351,69 +350,121 @@ final class LoadTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed38(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.1.wat',
+            text: 'unknown operator',
+            line: 214,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed39(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.2.wat',
+            text: 'unknown operator',
+            line: 221,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed40(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.3.wat',
+            text: 'unknown operator',
+            line: 228,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed41(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.4.wat',
+            text: 'unknown operator',
+            line: 235,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed42(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.5.wat',
+            text: 'unknown operator',
+            line: 242,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed43(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.6.wat',
+            text: 'unknown operator',
+            line: 249,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed44(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.7.wat',
+            text: 'unknown operator',
+            line: 257,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed45(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.8.wat',
+            text: 'unknown operator',
+            line: 264,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed46(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.9.wat',
+            text: 'unknown operator',
+            line: 271,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed47(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.10.wat',
+            text: 'unknown operator',
+            line: 279,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed48(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.11.wat',
+            text: 'unknown operator',
+            line: 286,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed49(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.12.wat',
+            text: 'unknown operator',
+            line: 294,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed50(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'load.13.wat',
+            text: 'unknown operator',
+            line: 301,
+        );
     }
 
     public function testAssertInvalid51(): void

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class ImportsTest extends SpecTestsuiteBase
 {
@@ -1512,84 +1511,148 @@ final class ImportsTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed167(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.127.wat',
+            text: 'import after function',
+            line: 605,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed168(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.128.wat',
+            text: 'import after function',
+            line: 609,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed169(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.129.wat',
+            text: 'import after function',
+            line: 613,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed170(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.130.wat',
+            text: 'import after function',
+            line: 617,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed171(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.131.wat',
+            text: 'import after global',
+            line: 622,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed172(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.132.wat',
+            text: 'import after global',
+            line: 626,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed173(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.133.wat',
+            text: 'import after global',
+            line: 630,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed174(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.134.wat',
+            text: 'import after global',
+            line: 634,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed175(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.135.wat',
+            text: 'import after table',
+            line: 639,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed176(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.136.wat',
+            text: 'import after table',
+            line: 643,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed177(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.137.wat',
+            text: 'import after table',
+            line: 647,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed178(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.138.wat',
+            text: 'import after table',
+            line: 651,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed179(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.139.wat',
+            text: 'import after memory',
+            line: 656,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed180(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.140.wat',
+            text: 'import after memory',
+            line: 660,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed181(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.141.wat',
+            text: 'import after memory',
+            line: 664,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed182(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'imports.142.wat',
+            text: 'import after memory',
+            line: 668,
+        );
     }
 
     public function testModule183(): void

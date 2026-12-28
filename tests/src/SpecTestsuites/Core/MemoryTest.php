@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class MemoryTest extends SpecTestsuiteBase
 {
@@ -279,19 +278,31 @@ final class MemoryTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed30(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'memory.27.wat',
+            text: 'i32 constant out of range',
+            line: 80,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed31(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'memory.28.wat',
+            text: 'i32 constant out of range',
+            line: 84,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed32(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'memory.29.wat',
+            text: 'i32 constant out of range',
+            line: 88,
+        );
     }
 
     public function testModule33(): void
@@ -681,19 +692,31 @@ final class MemoryTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed76(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'memory.31.wat',
+            text: 'duplicate memory',
+            line: 231,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed77(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'memory.32.wat',
+            text: 'duplicate memory',
+            line: 235,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed78(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'memory.33.wat',
+            text: 'duplicate memory',
+            line: 239,
+        );
     }
 
     public function testModule79(): void

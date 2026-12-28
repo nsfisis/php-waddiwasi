@@ -10,4 +10,3 @@ fi
 
 cd tests/fixtures/spec_testsuites/core
 find . -name '*.wast' -print0 | xargs -0 -n 1 "$wast2json"
-find . -name '*.wat' -print0 | xargs -0 rm -f

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class TypeTest extends SpecTestsuiteBase
 {
@@ -18,13 +17,21 @@ final class TypeTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed1(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'type.1.wat',
+            text: 'unexpected token',
+            line: 44,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed2(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'type.2.wat',
+            text: 'unexpected token',
+            line: 48,
+        );
     }
 }

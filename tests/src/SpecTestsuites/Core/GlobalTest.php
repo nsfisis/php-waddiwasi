@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class GlobalTest extends SpecTestsuiteBase
 {
@@ -972,18 +971,30 @@ final class GlobalTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed107(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'global.49.wat',
+            text: 'duplicate global',
+            line: 622,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed108(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'global.50.wat',
+            text: 'duplicate global',
+            line: 626,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed109(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'global.51.wat',
+            text: 'duplicate global',
+            line: 630,
+        );
     }
 }

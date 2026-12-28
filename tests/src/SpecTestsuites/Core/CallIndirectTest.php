@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class CallIndirectTest extends SpecTestsuiteBase
 {
@@ -1233,59 +1232,103 @@ final class CallIndirectTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed136(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.2.wat',
+            text: 'unexpected token',
+            line: 669,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed137(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.3.wat',
+            text: 'unexpected token',
+            line: 681,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed138(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.4.wat',
+            text: 'unexpected token',
+            line: 693,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed139(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.5.wat',
+            text: 'unexpected token',
+            line: 705,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed140(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.6.wat',
+            text: 'unexpected token',
+            line: 717,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed141(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.7.wat',
+            text: 'unexpected token',
+            line: 729,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed142(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.8.wat',
+            text: 'unexpected token',
+            line: 739,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed143(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.9.wat',
+            text: 'inline function type',
+            line: 746,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed144(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.10.wat',
+            text: 'inline function type',
+            line: 756,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed145(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.11.wat',
+            text: 'inline function type',
+            line: 766,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed146(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'call_indirect.12.wat',
+            text: 'inline function type',
+            line: 776,
+        );
     }
 
     public function testAssertInvalid147(): void

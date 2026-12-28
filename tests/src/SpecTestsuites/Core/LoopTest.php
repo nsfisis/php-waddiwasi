@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class LoopTest extends SpecTestsuiteBase
 {
@@ -711,59 +710,103 @@ final class LoopTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed78(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.1.wat',
+            text: 'unexpected token',
+            line: 526,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed79(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.2.wat',
+            text: 'unexpected token',
+            line: 533,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed80(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.3.wat',
+            text: 'unexpected token',
+            line: 540,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed81(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.4.wat',
+            text: 'unexpected token',
+            line: 547,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed82(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.5.wat',
+            text: 'unexpected token',
+            line: 554,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed83(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.6.wat',
+            text: 'unexpected token',
+            line: 561,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed84(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.7.wat',
+            text: 'unexpected token',
+            line: 568,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed85(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.8.wat',
+            text: 'inline function type',
+            line: 572,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed86(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.9.wat',
+            text: 'inline function type',
+            line: 579,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed87(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.10.wat',
+            text: 'inline function type',
+            line: 586,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed88(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.11.wat',
+            text: 'inline function type',
+            line: 593,
+        );
     }
 
     public function testAssertInvalid89(): void
@@ -1009,23 +1052,39 @@ final class LoopTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed116(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.39.wat',
+            text: 'unexpected token',
+            line: 770,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed117(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.40.wat',
+            text: 'unexpected token',
+            line: 774,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed118(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.41.wat',
+            text: 'mismatching label',
+            line: 779,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed119(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'loop.42.wat',
+            text: 'mismatching label',
+            line: 783,
+        );
     }
 }

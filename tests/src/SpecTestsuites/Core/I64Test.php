@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class I64Test extends SpecTestsuiteBase
 {
@@ -3735,13 +3734,21 @@ final class I64Test extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed414(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'i64.30.wat',
+            text: 'unexpected token',
+            line: 488,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed415(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'i64.31.wat',
+            text: 'unexpected token',
+            line: 492,
+        );
     }
 }

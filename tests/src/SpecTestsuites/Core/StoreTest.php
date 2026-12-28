@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class StoreTest extends SpecTestsuiteBase
 {
@@ -99,39 +98,67 @@ final class StoreTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed10(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'store.1.wat',
+            text: 'unknown operator',
+            line: 58,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed11(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'store.2.wat',
+            text: 'unknown operator',
+            line: 65,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed12(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'store.3.wat',
+            text: 'unknown operator',
+            line: 73,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed13(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'store.4.wat',
+            text: 'unknown operator',
+            line: 81,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed14(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'store.5.wat',
+            text: 'unknown operator',
+            line: 88,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed15(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'store.6.wat',
+            text: 'unknown operator',
+            line: 96,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed16(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'store.7.wat',
+            text: 'unknown operator',
+            line: 103,
+        );
     }
 
     public function testAssertInvalid17(): void

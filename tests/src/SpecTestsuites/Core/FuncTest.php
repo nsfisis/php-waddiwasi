@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class FuncTest extends SpecTestsuiteBase
 {
@@ -837,9 +836,13 @@ final class FuncTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed92(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.3.wat',
+            text: 'unknown type',
+            line: 448,
+        );
     }
 
     public function testModule93(): void
@@ -923,54 +926,94 @@ final class FuncTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed102(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.6.wat',
+            text: 'unexpected token',
+            line: 560,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed103(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.7.wat',
+            text: 'unexpected token',
+            line: 567,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed104(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.8.wat',
+            text: 'unexpected token',
+            line: 574,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed105(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.9.wat',
+            text: 'unexpected token',
+            line: 581,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed106(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.10.wat',
+            text: 'unexpected token',
+            line: 588,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed107(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.11.wat',
+            text: 'unexpected token',
+            line: 595,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed108(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.12.wat',
+            text: 'inline function type',
+            line: 602,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed109(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.13.wat',
+            text: 'inline function type',
+            line: 609,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed110(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.14.wat',
+            text: 'inline function type',
+            line: 616,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed111(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.15.wat',
+            text: 'inline function type',
+            line: 623,
+        );
     }
 
     public function testAssertInvalid112(): void
@@ -1405,63 +1448,111 @@ final class FuncTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed160(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.64.wat',
+            text: 'unexpected token',
+            line: 917,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed161(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.65.wat',
+            text: 'unexpected token',
+            line: 921,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed162(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.66.wat',
+            text: 'unexpected token',
+            line: 925,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed163(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.67.wat',
+            text: 'unexpected token',
+            line: 929,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed164(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.68.wat',
+            text: 'unexpected token',
+            line: 933,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed165(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.69.wat',
+            text: 'unexpected token',
+            line: 937,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed166(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.70.wat',
+            text: 'duplicate func',
+            line: 943,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed167(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.71.wat',
+            text: 'duplicate func',
+            line: 947,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed168(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.72.wat',
+            text: 'duplicate func',
+            line: 951,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed169(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.73.wat',
+            text: 'duplicate local',
+            line: 956,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed170(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.74.wat',
+            text: 'duplicate local',
+            line: 958,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed171(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'func.75.wat',
+            text: 'duplicate local',
+            line: 960,
+        );
     }
 }

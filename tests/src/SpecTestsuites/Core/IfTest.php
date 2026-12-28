@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class IfTest extends SpecTestsuiteBase
 {
@@ -1134,59 +1133,103 @@ final class IfTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed125(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.1.wat',
+            text: 'unexpected token',
+            line: 736,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed126(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.2.wat',
+            text: 'unexpected token',
+            line: 745,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed127(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.3.wat',
+            text: 'unexpected token',
+            line: 754,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed128(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.4.wat',
+            text: 'unexpected token',
+            line: 763,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed129(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.5.wat',
+            text: 'unexpected token',
+            line: 772,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed130(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.6.wat',
+            text: 'unexpected token',
+            line: 781,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed131(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.7.wat',
+            text: 'unexpected token',
+            line: 788,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed132(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.8.wat',
+            text: 'inline function type',
+            line: 796,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed133(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.9.wat',
+            text: 'inline function type',
+            line: 806,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed134(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.10.wat',
+            text: 'inline function type',
+            line: 816,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed135(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.11.wat',
+            text: 'inline function type',
+            line: 826,
+        );
     }
 
     public function testAssertInvalid136(): void
@@ -2017,68 +2060,120 @@ final class IfTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed228(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.104.wat',
+            text: 'unexpected token',
+            line: 1513,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed229(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.105.wat',
+            text: 'unexpected token',
+            line: 1517,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed230(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.106.wat',
+            text: 'mismatching label',
+            line: 1522,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed231(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.107.wat',
+            text: 'mismatching label',
+            line: 1526,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed232(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.108.wat',
+            text: 'mismatching label',
+            line: 1530,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed233(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.109.wat',
+            text: 'mismatching label',
+            line: 1534,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed234(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.110.wat',
+            text: 'mismatching label',
+            line: 1538,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed235(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.111.wat',
+            text: 'mismatching label',
+            line: 1542,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed236(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.112.wat',
+            text: 'mismatching label',
+            line: 1546,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed237(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.113.wat',
+            text: 'mismatching label',
+            line: 1550,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed238(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.114.wat',
+            text: 'mismatching label',
+            line: 1554,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed239(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.115.wat',
+            text: 'mismatching label',
+            line: 1558,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed240(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'if.116.wat',
+            text: 'unexpected token',
+            line: 1562,
+        );
     }
 }

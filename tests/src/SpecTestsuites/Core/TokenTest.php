@@ -5,18 +5,25 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class TokenTest extends SpecTestsuiteBase
 {
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed0(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.0.wat',
+            text: 'unknown operator',
+            line: 4,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed1(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.1.wat',
+            text: 'unknown operator',
+            line: 8,
+        );
     }
 
     public function testModule2(): void
@@ -172,9 +179,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed19(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.19.wat',
+            text: 'unknown operator',
+            line: 86,
+        );
     }
 
     public function testModule20(): void
@@ -186,9 +197,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed21(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.21.wat',
+            text: 'unknown label',
+            line: 96,
+        );
     }
 
     public function testModule22(): void
@@ -200,9 +215,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed23(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.23.wat',
+            text: 'unknown label',
+            line: 106,
+        );
     }
 
     public function testModule24(): void
@@ -232,9 +251,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed27(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.27.wat',
+            text: 'unknown operator',
+            line: 126,
+        );
     }
 
     public function testModule28(): void
@@ -246,9 +269,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed29(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.29.wat',
+            text: 'unknown operator',
+            line: 136,
+        );
     }
 
     public function testModule30(): void
@@ -260,9 +287,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed31(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.31.wat',
+            text: 'unknown operator',
+            line: 146,
+        );
     }
 
     public function testModule32(): void
@@ -274,9 +305,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed33(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.33.wat',
+            text: 'unknown operator',
+            line: 156,
+        );
     }
 
     public function testModule34(): void
@@ -288,9 +323,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed35(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.35.wat',
+            text: 'unknown operator',
+            line: 166,
+        );
     }
 
     public function testModule36(): void
@@ -302,9 +341,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed37(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.37.wat',
+            text: 'unknown operator',
+            line: 176,
+        );
     }
 
     public function testModule38(): void
@@ -316,9 +359,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed39(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.39.wat',
+            text: 'unknown operator',
+            line: 186,
+        );
     }
 
     public function testModule40(): void
@@ -330,9 +377,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed41(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.41.wat',
+            text: 'unknown operator',
+            line: 196,
+        );
     }
 
     public function testModule42(): void
@@ -344,9 +395,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed43(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.43.wat',
+            text: 'unknown operator',
+            line: 206,
+        );
     }
 
     public function testModule44(): void
@@ -358,9 +413,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed45(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.45.wat',
+            text: 'unknown operator',
+            line: 216,
+        );
     }
 
     public function testModule46(): void
@@ -372,9 +431,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed47(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.47.wat',
+            text: 'unknown operator',
+            line: 226,
+        );
     }
 
     public function testModule48(): void
@@ -386,9 +449,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed49(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.49.wat',
+            text: 'unknown operator',
+            line: 236,
+        );
     }
 
     public function testModule50(): void
@@ -400,9 +467,13 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed51(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.51.wat',
+            text: 'unknown operator',
+            line: 246,
+        );
     }
 
     public function testModule52(): void
@@ -414,28 +485,48 @@ final class TokenTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed53(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.53.wat',
+            text: 'unknown operator',
+            line: 256,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed54(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.54.wat',
+            text: 'unknown operator',
+            line: 264,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed55(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.55.wat',
+            text: 'unknown operator',
+            line: 270,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed56(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.56.wat',
+            text: 'unknown operator',
+            line: 276,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed57(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'token.57.wat',
+            text: 'unknown operator',
+            line: 282,
+        );
     }
 }
