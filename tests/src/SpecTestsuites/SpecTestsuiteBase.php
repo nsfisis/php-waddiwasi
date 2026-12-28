@@ -24,6 +24,9 @@ use Nsfisis\Waddiwasi\WebAssembly\Execution\Store;
 use Nsfisis\Waddiwasi\WebAssembly\Execution\TableInst;
 use Nsfisis\Waddiwasi\WebAssembly\Execution\TrapException;
 use Nsfisis\Waddiwasi\WebAssembly\Execution\TrapKind;
+use Nsfisis\Waddiwasi\WebAssembly\Structure\Instructions\Instrs\Control\BlockType;
+use Nsfisis\Waddiwasi\WebAssembly\Structure\Instructions\Instrs\Control\BlockTypes;
+use Nsfisis\Waddiwasi\WebAssembly\Structure\Modules\Module;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\FuncType;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\GlobalType;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\Limits;
@@ -31,15 +34,29 @@ use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\MemType;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\Mut;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\TableType;
 use Nsfisis\Waddiwasi\WebAssembly\Structure\Types\ValType;
+use Nsfisis\Waddiwasi\WebAssembly\TextFormat\InvalidTextFormatException;
+use Nsfisis\Waddiwasi\WebAssembly\TextFormat\Parser;
 use Nsfisis\Waddiwasi\WebAssembly\Validation\Validator;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use UnitEnum;
 use function count;
+use function is_array;
 use function is_float;
+use function is_object;
 use function sprintf;
 
 abstract class SpecTestsuiteBase extends TestCase
 {
+    private const string FIXTURES_DIR = __DIR__ . '/../../fixtures/spec_testsuites/core';
+
+    /**
+     * Source texts of the modules in the last used .wast file.
+     *
+     * @var ?array{string, list<?string>}
+     */
+    private static ?array $textSources = null;
+
     private static $modules = [];
 
     private static $runtimes = [];
@@ -56,9 +73,7 @@ abstract class SpecTestsuiteBase extends TestCase
         int $line,
     ): void {
         $moduleName = $name ?? '_';
-        $filePath = __DIR__ . "/../../fixtures/spec_testsuites/core/{$filename}";
-        $wasmBinaryStream = new FileStream($filePath);
-        $module = (new Decoder($wasmBinaryStream))->decode();
+        $module = $this->loadModule($filename);
         self::$modules[$moduleName] = $module;
         if (self::$store === null) {
             self::$store = Store::empty();
@@ -141,16 +156,14 @@ abstract class SpecTestsuiteBase extends TestCase
         string $text,
         int $line,
     ): void {
-        $filePath = __DIR__ . "/../../fixtures/spec_testsuites/core/{$filename}";
-        $wasmBinaryStream = new FileStream($filePath);
         $exception = null;
         try {
-            (new Decoder($wasmBinaryStream))->decode();
-        } catch (InvalidBinaryFormatException $e) {
+            $this->loadModule($filename);
+        } catch (InvalidBinaryFormatException|InvalidTextFormatException $e) {
             $exception = $e;
         }
         // @todo Check error message.
-        $this->assertNotNull($exception, "decoding {$filename} is expected to fail (at {$line})");
+        $this->assertNotNull($exception, "loading {$filename} is expected to fail (at {$line})");
     }
 
     protected function runAssertInvalidCommand(
@@ -158,13 +171,11 @@ abstract class SpecTestsuiteBase extends TestCase
         string $text,
         int $line,
     ): void {
-        $filePath = __DIR__ . "/../../fixtures/spec_testsuites/core/{$filename}";
-        $wasmBinaryStream = new FileStream($filePath);
         try {
-            $module = (new Decoder($wasmBinaryStream))->decode();
+            $module = $this->loadModule($filename);
         } catch (InvalidBinaryFormatException) {
             // Malformed binary is also a form of invalid module.
-            $this->assertTrue(true);
+            $this->assertTextFormatIsInvalid($filename, $line);
             return;
         }
         $result = (new Validator($module))->validate();
@@ -192,9 +203,7 @@ abstract class SpecTestsuiteBase extends TestCase
         string $text,
         int $line,
     ): void {
-        $filePath = __DIR__ . "/../../fixtures/spec_testsuites/core/{$filename}";
-        $wasmBinaryStream = new FileStream($filePath);
-        $module = (new Decoder($wasmBinaryStream))->decode();
+        $module = $this->loadModule($filename);
         $exception = null;
         if (self::$store === null) {
             self::$store = Store::empty();
@@ -217,9 +226,7 @@ abstract class SpecTestsuiteBase extends TestCase
         string $text,
         int $line,
     ): void {
-        $filePath = __DIR__ . "/../../fixtures/spec_testsuites/core/{$filename}";
-        $wasmBinaryStream = new FileStream($filePath);
-        $module = (new Decoder($wasmBinaryStream))->decode();
+        $module = $this->loadModule($filename);
         $exception = null;
         if (self::$store === null) {
             self::$store = Store::empty();
@@ -441,6 +448,96 @@ abstract class SpecTestsuiteBase extends TestCase
             $expectedErrorMessage,
             'trap kind mismatch' . $message,
         );
+    }
+
+    /**
+     * Loads a module in either the binary format or the text format.
+     *
+     * If the binary is converted from the text format, this method also checks
+     * that parsing the original text gives the same module.
+     */
+    private function loadModule(string $filename): Module
+    {
+        $filePath = self::FIXTURES_DIR . "/{$filename}";
+        if (str_ends_with($filename, '.wat')) {
+            return (new Parser(file_get_contents($filePath)))->parse();
+        }
+        $module = (new Decoder(new FileStream($filePath)))->decode();
+        $source = self::findTextSource($filename);
+        if ($source !== null) {
+            $this->assertSame(
+                self::dumpModule($module),
+                self::dumpModule((new Parser($source))->parse()),
+                "parsing the source of {$filename} gives a different module",
+            );
+        }
+        return $module;
+    }
+
+    private function assertTextFormatIsInvalid(string $filename, int $line): void
+    {
+        $source = self::findTextSource($filename);
+        $errors = null;
+        if ($source !== null) {
+            try {
+                $errors = (new Validator((new Parser($source))->parse()))->validate()->errors;
+            } catch (InvalidTextFormatException) {
+                // Malformed text is also a form of invalid module.
+            }
+        }
+        $this->assertNotSame([], $errors, "validating the source of {$filename} is expected to fail (at {$line})");
+    }
+
+    /**
+     * Finds the source text of a module in the .wast file.
+     *
+     * wast2json does not output the source text of a module unless the module
+     * is malformed.
+     *
+     * @return ?string
+     *   Null if the module is written in the binary format.
+     */
+    private static function findTextSource(string $filename): ?string
+    {
+        // The filename is in the form of "{testsuite}.{index}.wasm".
+        [$testsuite, $index] = explode('.', $filename);
+        if (self::$textSources === null || self::$textSources[0] !== $testsuite) {
+            $script = file_get_contents(self::FIXTURES_DIR . "/{$testsuite}.wast");
+            self::$textSources = [$testsuite, WastReader::readModules($script)];
+        }
+        return self::$textSources[1][(int) $index];
+    }
+
+    /**
+     * Converts a module so that it can be compared by ===, distinguishing NaNs
+     * by their bit patterns.
+     */
+    private static function dumpModule(Module $module): mixed
+    {
+        return self::dumpValue($module, $module->types);
+    }
+
+    /**
+     * @param list<FuncType> $types
+     */
+    private static function dumpValue(mixed $value, array $types): mixed
+    {
+        if ($value instanceof BlockTypes\TypeIdx) {
+            // wast2json encodes block types in the short form if possible even
+            // when they are given by type indices explicitly.
+            $type = $types[$value->inner] ?? null;
+            if ($type !== null && $type->params === [] && count($type->results) <= 1) {
+                $value = BlockType::ValType($type->results[0] ?? null);
+            }
+        }
+        $dump = fn (mixed $v) => self::dumpValue($v, $types);
+        return match (true) {
+            is_float($value) => 'float:' . bin2hex(BinaryConversion::serializeF64($value)),
+            is_array($value) => array_map($dump, $value),
+            $value instanceof UnitEnum => $value::class . '::' . $value->name,
+            is_object($value) => [$value::class, array_map($dump, get_object_vars($value))],
+            default => $value,
+        };
     }
 
     private static function convertInt64ToBinary(string $value): string

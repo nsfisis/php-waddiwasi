@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class AddressTest extends SpecTestsuiteBase
 {
@@ -837,9 +836,13 @@ final class AddressTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed92(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'address.1.wat',
+            text: 'i32 constant',
+            line: 214,
+        );
     }
 
     public function testModule93(): void

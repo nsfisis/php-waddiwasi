@@ -106,7 +106,6 @@
             <file>tests/src/SpecTestsuites/Core/Utf8ImportModuleTest.php</file>
             <file>tests/src/SpecTestsuites/Core/Utf8InvalidEncodingTest.php</file>
             <file>tests/src/WebAssembly/TextFormat/ParserTest.php</file>
-            <file>tests/src/WebAssembly/TextFormat/SpecTestsuitesTest.php</file>
         </testsuite>
     </testsuites>
 

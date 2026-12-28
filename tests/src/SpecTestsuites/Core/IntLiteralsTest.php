@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class IntLiteralsTest extends SpecTestsuiteBase
 {
@@ -288,103 +287,183 @@ final class IntLiteralsTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed31(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.1.wat',
+            text: 'unknown operator',
+            line: 72,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed32(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.2.wat',
+            text: 'unknown operator',
+            line: 76,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed33(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.3.wat',
+            text: 'unknown operator',
+            line: 80,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed34(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.4.wat',
+            text: 'unknown operator',
+            line: 84,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed35(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.5.wat',
+            text: 'unknown operator',
+            line: 88,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed36(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.6.wat',
+            text: 'unknown operator',
+            line: 92,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed37(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.7.wat',
+            text: 'unknown operator',
+            line: 96,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed38(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.8.wat',
+            text: 'unknown operator',
+            line: 100,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed39(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.9.wat',
+            text: 'unknown operator',
+            line: 104,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed40(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.10.wat',
+            text: 'unknown operator',
+            line: 108,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed41(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.11.wat',
+            text: 'unknown operator',
+            line: 113,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed42(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.12.wat',
+            text: 'unknown operator',
+            line: 117,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed43(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.13.wat',
+            text: 'unknown operator',
+            line: 121,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed44(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.14.wat',
+            text: 'unknown operator',
+            line: 125,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed45(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.15.wat',
+            text: 'unknown operator',
+            line: 129,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed46(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.16.wat',
+            text: 'unknown operator',
+            line: 133,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed47(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.17.wat',
+            text: 'unknown operator',
+            line: 137,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed48(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.18.wat',
+            text: 'unknown operator',
+            line: 141,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed49(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.19.wat',
+            text: 'unknown operator',
+            line: 145,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed50(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'int_literals.20.wat',
+            text: 'unknown operator',
+            line: 149,
+        );
     }
 }

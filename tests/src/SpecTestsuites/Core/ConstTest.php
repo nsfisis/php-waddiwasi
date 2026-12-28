@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class ConstTest extends SpecTestsuiteBase
 {
@@ -27,24 +26,40 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed2(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.2.wat',
+            text: 'unexpected token',
+            line: 8,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed3(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.3.wat',
+            text: 'unknown operator',
+            line: 12,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed4(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.4.wat',
+            text: 'unknown operator',
+            line: 16,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed5(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.5.wat',
+            text: 'unknown operator',
+            line: 20,
+        );
     }
 
     public function testModule6(): void
@@ -65,24 +80,40 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed8(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.8.wat',
+            text: 'unexpected token',
+            line: 27,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed9(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.9.wat',
+            text: 'unknown operator',
+            line: 31,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed10(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.10.wat',
+            text: 'unknown operator',
+            line: 35,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed11(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.11.wat',
+            text: 'unknown operator',
+            line: 39,
+        );
     }
 
     public function testModule12(): void
@@ -301,99 +332,175 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed36(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.36.wat',
+            text: 'unexpected token',
+            line: 68,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed37(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.37.wat',
+            text: 'unknown operator',
+            line: 72,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed38(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.38.wat',
+            text: 'unknown operator',
+            line: 76,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed39(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.39.wat',
+            text: 'unknown operator',
+            line: 80,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed40(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.40.wat',
+            text: 'unknown operator',
+            line: 84,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed41(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.41.wat',
+            text: 'unknown operator',
+            line: 88,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed42(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.42.wat',
+            text: 'unknown operator',
+            line: 92,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed43(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.43.wat',
+            text: 'unknown operator',
+            line: 96,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed44(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.44.wat',
+            text: 'unknown operator',
+            line: 100,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed45(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.45.wat',
+            text: 'unknown operator',
+            line: 104,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed46(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.46.wat',
+            text: 'unknown operator',
+            line: 108,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed47(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.47.wat',
+            text: 'unknown operator',
+            line: 112,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed48(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.48.wat',
+            text: 'unknown operator',
+            line: 116,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed49(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.49.wat',
+            text: 'unknown operator',
+            line: 120,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed50(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.50.wat',
+            text: 'unknown operator',
+            line: 124,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed51(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.51.wat',
+            text: 'unknown operator',
+            line: 128,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed52(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.52.wat',
+            text: 'unknown operator',
+            line: 132,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed53(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.53.wat',
+            text: 'unknown operator',
+            line: 136,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed54(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.54.wat',
+            text: 'unknown operator',
+            line: 140,
+        );
     }
 
     public function testModule55(): void
@@ -720,99 +827,175 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed91(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.91.wat',
+            text: 'unexpected token',
+            line: 185,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed92(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.92.wat',
+            text: 'unknown operator',
+            line: 189,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed93(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.93.wat',
+            text: 'unknown operator',
+            line: 193,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed94(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.94.wat',
+            text: 'unknown operator',
+            line: 197,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed95(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.95.wat',
+            text: 'unknown operator',
+            line: 201,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed96(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.96.wat',
+            text: 'unknown operator',
+            line: 205,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed97(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.97.wat',
+            text: 'unknown operator',
+            line: 209,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed98(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.98.wat',
+            text: 'unknown operator',
+            line: 213,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed99(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.99.wat',
+            text: 'unknown operator',
+            line: 217,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed100(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.100.wat',
+            text: 'unknown operator',
+            line: 221,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed101(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.101.wat',
+            text: 'unknown operator',
+            line: 225,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed102(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.102.wat',
+            text: 'unknown operator',
+            line: 229,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed103(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.103.wat',
+            text: 'unknown operator',
+            line: 233,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed104(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.104.wat',
+            text: 'unknown operator',
+            line: 237,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed105(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.105.wat',
+            text: 'unknown operator',
+            line: 241,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed106(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.106.wat',
+            text: 'unknown operator',
+            line: 245,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed107(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.107.wat',
+            text: 'unknown operator',
+            line: 249,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed108(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.108.wat',
+            text: 'unknown operator',
+            line: 253,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed109(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.109.wat',
+            text: 'unknown operator',
+            line: 257,
+        );
     }
 
     public function testModule110(): void
@@ -833,14 +1016,22 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed112(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.112.wat',
+            text: 'constant out of range',
+            line: 267,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed113(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.113.wat',
+            text: 'constant out of range',
+            line: 271,
+        );
     }
 
     public function testModule114(): void
@@ -861,14 +1052,22 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed116(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.116.wat',
+            text: 'constant out of range',
+            line: 278,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed117(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.117.wat',
+            text: 'constant out of range',
+            line: 282,
+        );
     }
 
     public function testModule118(): void
@@ -889,14 +1088,22 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed120(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.120.wat',
+            text: 'constant out of range',
+            line: 289,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed121(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.121.wat',
+            text: 'constant out of range',
+            line: 293,
+        );
     }
 
     public function testModule122(): void
@@ -917,14 +1124,22 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed124(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.124.wat',
+            text: 'constant out of range',
+            line: 300,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed125(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.125.wat',
+            text: 'constant out of range',
+            line: 304,
+        );
     }
 
     public function testModule126(): void
@@ -1017,24 +1232,40 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed136(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.136.wat',
+            text: 'constant out of range',
+            line: 319,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed137(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.137.wat',
+            text: 'constant out of range',
+            line: 323,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed138(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.138.wat',
+            text: 'constant out of range',
+            line: 327,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed139(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.139.wat',
+            text: 'constant out of range',
+            line: 331,
+        );
     }
 
     public function testModule140(): void
@@ -1055,14 +1286,22 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed142(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.142.wat',
+            text: 'constant out of range',
+            line: 338,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed143(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.143.wat',
+            text: 'constant out of range',
+            line: 342,
+        );
     }
 
     public function testModule144(): void
@@ -1083,14 +1322,22 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed146(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.146.wat',
+            text: 'constant out of range',
+            line: 349,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed147(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.147.wat',
+            text: 'constant out of range',
+            line: 353,
+        );
     }
 
     public function testModule148(): void
@@ -1165,24 +1412,40 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed156(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.156.wat',
+            text: 'constant out of range',
+            line: 366,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed157(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.157.wat',
+            text: 'constant out of range',
+            line: 370,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed158(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.158.wat',
+            text: 'constant out of range',
+            line: 374,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed159(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.159.wat',
+            text: 'constant out of range',
+            line: 378,
+        );
     }
 
     public function testModule160(): void
@@ -1203,14 +1466,22 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed162(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.162.wat',
+            text: 'constant out of range',
+            line: 385,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed163(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.163.wat',
+            text: 'constant out of range',
+            line: 389,
+        );
     }
 
     public function testModule164(): void
@@ -1231,14 +1502,22 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed166(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.166.wat',
+            text: 'constant out of range',
+            line: 396,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed167(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.167.wat',
+            text: 'constant out of range',
+            line: 400,
+        );
     }
 
     public function testModule168(): void
@@ -1277,34 +1556,58 @@ final class ConstTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed172(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.172.wat',
+            text: 'unknown operator',
+            line: 410,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed173(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.173.wat',
+            text: 'unknown operator',
+            line: 414,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed174(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.174.wat',
+            text: 'constant out of range',
+            line: 419,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed175(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.175.wat',
+            text: 'constant out of range',
+            line: 423,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed176(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.176.wat',
+            text: 'constant out of range',
+            line: 428,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed177(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'const.177.wat',
+            text: 'constant out of range',
+            line: 432,
+        );
     }
 
     public function testModule178(): void

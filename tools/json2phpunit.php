@@ -53,8 +53,7 @@ foreach ($wastJsonFiles as $wastJsonFile) {
     fwrite($fp, "<?php\n\n");
     fwrite($fp, "declare(strict_types=1);\n\n");
     fwrite($fp, "namespace Nsfisis\\Waddiwasi\\Tests\\SpecTestsuites\\Core;\n\n");
-    fwrite($fp, "use Nsfisis\\Waddiwasi\\Tests\\SpecTestsuites\\SpecTestsuiteBase;\n");
-    fwrite($fp, "use PHPUnit\\Framework\\Attributes\\DoesNotPerformAssertions;\n\n");
+    fwrite($fp, "use Nsfisis\\Waddiwasi\\Tests\\SpecTestsuites\\SpecTestsuiteBase;\n\n");
     fwrite($fp, "final class {$className} extends SpecTestsuiteBase\n");
     fwrite($fp, "{\n");
 
@@ -76,21 +75,16 @@ foreach ($wastJsonFiles as $wastJsonFile) {
             'register' => buildRegisterCommandTest($command),
             default => exit("Unknown command type: {$type}\n"),
         };
-        if ($commandTest === null) {
-            fwrite($fp, "    #[DoesNotPerformAssertions]\n");
-        }
         fwrite($fp, "    public function {$methodName}(): void\n");
         fwrite($fp, "    {\n");
 
-        if ($commandTest !== null) {
-            fwrite($fp, "        \$this->{$commandTest['method']}(\n");
-            foreach ($commandTest['args'] as $argName => $argValue) {
-                $argValue = toPhpLiteral($argValue);
-                fwrite($fp, "            {$argName}: {$argValue},\n");
-            }
-            fwrite($fp, "            line: {$line},\n");
-            fwrite($fp, "        );\n");
+        fwrite($fp, "        \$this->{$commandTest['method']}(\n");
+        foreach ($commandTest['args'] as $argName => $argValue) {
+            $argValue = toPhpLiteral($argValue);
+            fwrite($fp, "            {$argName}: {$argValue},\n");
         }
+        fwrite($fp, "            line: {$line},\n");
+        fwrite($fp, "        );\n");
 
         fwrite($fp, "    }\n");
         if ($i !== count($commands) - 1) {
@@ -144,13 +138,8 @@ function buildAssertTrapCommandTest(array $command): array
     ];
 }
 
-function buildAssertMalformedCommandTest(array $command): ?array
+function buildAssertMalformedCommandTest(array $command): array
 {
-    $moduleType = $command['module_type'];
-    if ($moduleType === 'text') {
-        // Our interpreter does not support text format (.wat format).
-        return null;
-    }
     return [
         'method' => 'runAssertMalformedCommand',
         'args' => [
@@ -160,13 +149,8 @@ function buildAssertMalformedCommandTest(array $command): ?array
     ];
 }
 
-function buildAssertInvalidCommandTest(array $command): ?array
+function buildAssertInvalidCommandTest(array $command): array
 {
-    $moduleType = $command['module_type'];
-    if ($moduleType === 'text') {
-        // Our interpreter does not support text format (.wat format).
-        return null;
-    }
     return [
         'method' => 'runAssertInvalidCommand',
         'args' => [
@@ -187,13 +171,8 @@ function buildAssertExhaustionCommandTest(array $command): array
     ];
 }
 
-function buildAssertUninstantiableCommandTest(array $command): ?array
+function buildAssertUninstantiableCommandTest(array $command): array
 {
-    $moduleType = $command['module_type'];
-    if ($moduleType === 'text') {
-        // Our interpreter does not support text format (.wat format).
-        return null;
-    }
     return [
         'method' => 'runAssertUninstantiableCommand',
         'args' => [
@@ -203,13 +182,8 @@ function buildAssertUninstantiableCommandTest(array $command): ?array
     ];
 }
 
-function buildAssertUnlinkableCommandTest(array $command): ?array
+function buildAssertUnlinkableCommandTest(array $command): array
 {
-    $moduleType = $command['module_type'];
-    if ($moduleType === 'text') {
-        // Our interpreter does not support text format (.wat format).
-        return null;
-    }
     return [
         'method' => 'runAssertUnlinkableCommand',
         'args' => [

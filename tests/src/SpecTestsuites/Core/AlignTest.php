@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class AlignTest extends SpecTestsuiteBase
 {
@@ -216,234 +215,418 @@ final class AlignTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed23(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.23.wat',
+            text: 'alignment',
+            line: 28,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed24(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.24.wat',
+            text: 'alignment',
+            line: 34,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed25(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.25.wat',
+            text: 'alignment',
+            line: 40,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed26(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.26.wat',
+            text: 'alignment',
+            line: 46,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed27(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.27.wat',
+            text: 'alignment',
+            line: 52,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed28(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.28.wat',
+            text: 'alignment',
+            line: 58,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed29(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.29.wat',
+            text: 'alignment',
+            line: 64,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed30(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.30.wat',
+            text: 'alignment',
+            line: 70,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed31(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.31.wat',
+            text: 'alignment',
+            line: 76,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed32(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.32.wat',
+            text: 'alignment',
+            line: 82,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed33(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.33.wat',
+            text: 'alignment',
+            line: 88,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed34(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.34.wat',
+            text: 'alignment',
+            line: 94,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed35(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.35.wat',
+            text: 'alignment',
+            line: 100,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed36(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.36.wat',
+            text: 'alignment',
+            line: 106,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed37(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.37.wat',
+            text: 'alignment',
+            line: 112,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed38(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.38.wat',
+            text: 'alignment',
+            line: 118,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed39(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.39.wat',
+            text: 'alignment',
+            line: 124,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed40(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.40.wat',
+            text: 'alignment',
+            line: 130,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed41(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.41.wat',
+            text: 'alignment',
+            line: 136,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed42(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.42.wat',
+            text: 'alignment',
+            line: 142,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed43(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.43.wat',
+            text: 'alignment',
+            line: 148,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed44(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.44.wat',
+            text: 'alignment',
+            line: 154,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed45(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.45.wat',
+            text: 'alignment',
+            line: 160,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed46(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.46.wat',
+            text: 'alignment',
+            line: 166,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed47(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.47.wat',
+            text: 'alignment',
+            line: 172,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed48(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.48.wat',
+            text: 'alignment',
+            line: 178,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed49(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.49.wat',
+            text: 'alignment',
+            line: 184,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed50(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.50.wat',
+            text: 'alignment',
+            line: 190,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed51(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.51.wat',
+            text: 'alignment',
+            line: 197,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed52(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.52.wat',
+            text: 'alignment',
+            line: 203,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed53(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.53.wat',
+            text: 'alignment',
+            line: 209,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed54(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.54.wat',
+            text: 'alignment',
+            line: 215,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed55(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.55.wat',
+            text: 'alignment',
+            line: 221,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed56(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.56.wat',
+            text: 'alignment',
+            line: 227,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed57(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.57.wat',
+            text: 'alignment',
+            line: 233,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed58(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.58.wat',
+            text: 'alignment',
+            line: 239,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed59(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.59.wat',
+            text: 'alignment',
+            line: 245,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed60(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.60.wat',
+            text: 'alignment',
+            line: 251,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed61(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.61.wat',
+            text: 'alignment',
+            line: 257,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed62(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.62.wat',
+            text: 'alignment',
+            line: 263,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed63(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.63.wat',
+            text: 'alignment',
+            line: 269,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed64(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.64.wat',
+            text: 'alignment',
+            line: 275,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed65(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.65.wat',
+            text: 'alignment',
+            line: 281,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed66(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.66.wat',
+            text: 'alignment',
+            line: 287,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed67(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.67.wat',
+            text: 'alignment',
+            line: 293,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed68(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'align.68.wat',
+            text: 'alignment',
+            line: 299,
+        );
     }
 
     public function testAssertInvalid69(): void

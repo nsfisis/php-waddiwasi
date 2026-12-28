@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nsfisis\Waddiwasi\Tests\SpecTestsuites\Core;
 
 use Nsfisis\Waddiwasi\Tests\SpecTestsuites\SpecTestsuiteBase;
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 final class TableTest extends SpecTestsuiteBase
 {
@@ -126,33 +125,57 @@ final class TableTest extends SpecTestsuiteBase
         );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed13(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'table.13.wat',
+            text: 'i32 constant out of range',
+            line: 28,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed14(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'table.14.wat',
+            text: 'i32 constant out of range',
+            line: 32,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed15(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'table.15.wat',
+            text: 'i32 constant out of range',
+            line: 36,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed16(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'table.16.wat',
+            text: 'duplicate table',
+            line: 43,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed17(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'table.17.wat',
+            text: 'duplicate table',
+            line: 47,
+        );
     }
 
-    #[DoesNotPerformAssertions]
     public function testAssertMalformed18(): void
     {
+        $this->runAssertMalformedCommand(
+            filename: 'table.18.wat',
+            text: 'duplicate table',
+            line: 51,
+        );
     }
 }
