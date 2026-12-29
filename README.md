@@ -10,11 +10,13 @@ It is partially compatible with the WebAssembly specification version 2.0.
 
 ### Hello, World!
 
+Binary format:
+
 ```
 $ composer example:hello-world
 ```
 
-The same program written in the text format (`.wat`) can also be executed without converting it to the binary format.
+Text format:
 
 ```
 $ composer example:hello-world-wat
