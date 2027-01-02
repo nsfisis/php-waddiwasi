@@ -323,7 +323,8 @@ function fsStat(string $path, bool $dontFollow): object
             'mtime' => 0,
             'ctime' => 0,
         ];
-    } elseif ($path === 'php://stdout') {
+    }
+    if ($path === 'php://stdout') {
         return (object) [
             'dev' => 0,
             'mode' => 0,
@@ -338,7 +339,8 @@ function fsStat(string $path, bool $dontFollow): object
             'mtime' => 0,
             'ctime' => 0,
         ];
-    } elseif ($path === 'php://stderr') {
+    }
+    if ($path === 'php://stderr') {
         return (object) [
             'dev' => 0,
             'mode' => 0,

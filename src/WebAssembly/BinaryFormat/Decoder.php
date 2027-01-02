@@ -356,7 +356,8 @@ final class Decoder
         if ($b === 0x00) {
             $min = $this->decodeU32();
             return new Limits($min, null);
-        } elseif ($b === 0x01) {
+        }
+        if ($b === 0x01) {
             $min = $this->decodeU32();
             $max = $this->decodeU32();
             return new Limits($min, $max);
@@ -454,7 +455,8 @@ final class Decoder
                 ),
                 ElemMode::Active(0, $offset),
             );
-        } elseif ($mode === 1) {
+        }
+        if ($mode === 1) {
             $refType = $this->decodeElemKind();
             $initFuncRefs = $this->decodeVec($this->decodeFuncIdx(...));
             return new Elem(
@@ -465,7 +467,8 @@ final class Decoder
                 ),
                 ElemMode::Passive(),
             );
-        } elseif ($mode === 2) {
+        }
+        if ($mode === 2) {
             $table = $this->decodeTableIdx();
             $offset = $this->decodeExpr();
             $refType = $this->decodeElemKind();
@@ -478,7 +481,8 @@ final class Decoder
                 ),
                 ElemMode::Active($table, $offset),
             );
-        } elseif ($mode === 3) {
+        }
+        if ($mode === 3) {
             $refType = $this->decodeElemKind();
             $initFuncRefs = $this->decodeVec($this->decodeFuncIdx(...));
             return new Elem(
@@ -489,7 +493,8 @@ final class Decoder
                 ),
                 ElemMode::Declarative(),
             );
-        } elseif ($mode === 4) {
+        }
+        if ($mode === 4) {
             $offset = $this->decodeExpr();
             $init = $this->decodeVec($this->decodeExpr(...));
             return new Elem(
@@ -497,7 +502,8 @@ final class Decoder
                 $init,
                 ElemMode::Active(0, $offset),
             );
-        } elseif ($mode === 5) {
+        }
+        if ($mode === 5) {
             $refType = $this->decodeRefType();
             $init = $this->decodeVec($this->decodeExpr(...));
             return new Elem(
@@ -505,7 +511,8 @@ final class Decoder
                 $init,
                 ElemMode::Passive(),
             );
-        } elseif ($mode === 6) {
+        }
+        if ($mode === 6) {
             $table = $this->decodeTableIdx();
             $offset = $this->decodeExpr();
             $refType = $this->decodeRefType();
@@ -515,7 +522,8 @@ final class Decoder
                 $init,
                 ElemMode::Active($table, $offset),
             );
-        } elseif ($mode === 7) {
+        }
+        if ($mode === 7) {
             $refType = $this->decodeRefType();
             $init = $this->decodeVec($this->decodeExpr(...));
             return new Elem(
@@ -555,13 +563,15 @@ final class Decoder
                     $offset,
                 ),
             );
-        } elseif ($mode === 1) {
+        }
+        if ($mode === 1) {
             $init = $this->decodeBytes();
             return new Data(
                 $init,
                 DataMode::Passive(),
             );
-        } elseif ($mode === 2) {
+        }
+        if ($mode === 2) {
             $memory = $this->decodeMemIdx();
             $offset = $this->decodeExpr();
             $init = $this->decodeBytes();
@@ -966,7 +976,8 @@ final class Decoder
         if ($b === 0x40) {
             $this->stream->seek(1);
             return BlockType::ValType(null);
-        } elseif (in_array($b, [0x7F, 0x7E, 0x7D, 0x7C, 0x7B, 0x70, 0x6F], true)) {
+        }
+        if (in_array($b, [0x7F, 0x7E, 0x7D, 0x7C, 0x7B, 0x70, 0x6F], true)) {
             return BlockType::ValType($this->decodeValType());
         }
         $type = $this->decodeS33();

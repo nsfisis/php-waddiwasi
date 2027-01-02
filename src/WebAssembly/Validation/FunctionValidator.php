@@ -997,7 +997,8 @@ final class FunctionValidator
                 return new FuncType([], []);
             }
             return $this->context->types[$blockType->inner];
-        } elseif ($blockType instanceof BlockTypes\ValType) {
+        }
+        if ($blockType instanceof BlockTypes\ValType) {
             $t = $blockType->inner;
             return new FuncType(
                 [],
