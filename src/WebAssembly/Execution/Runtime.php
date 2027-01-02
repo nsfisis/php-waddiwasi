@@ -2544,7 +2544,8 @@ final class Runtime implements ExporterInterface
         $result = $this->execInstrs($instrs);
         if ($result === null || $result === -1) {
             return $result;
-        } elseif ($result === 0) {
+        }
+        if ($result === 0) {
             $this->stack->unwind($height, self::blockTypeResultCount($blockType, $f->module));
             return null;
         }
@@ -2647,7 +2648,8 @@ final class Runtime implements ExporterInterface
             $result = $this->execInstrs($instrs);
             if ($result === null || $result === -1) {
                 return $result;
-            } elseif ($result === 0) {
+            }
+            if ($result === 0) {
                 $this->stack->unwind($height, $m);
                 continue;
             }
@@ -2718,7 +2720,8 @@ final class Runtime implements ExporterInterface
     {
         if ($bt instanceof BlockTypes\TypeIdx) {
             return count($module->types[$bt->inner]->params);
-        } elseif ($bt instanceof BlockTypes\ValType) {
+        }
+        if ($bt instanceof BlockTypes\ValType) {
             return 0;
         }
         throw new RuntimeException('blockTypeParamCount(): invalid blocktype');
@@ -2731,7 +2734,8 @@ final class Runtime implements ExporterInterface
     {
         if ($bt instanceof BlockTypes\TypeIdx) {
             return count($module->types[$bt->inner]->results);
-        } elseif ($bt instanceof BlockTypes\ValType) {
+        }
+        if ($bt instanceof BlockTypes\ValType) {
             return $bt->inner === null ? 0 : 1;
         }
         throw new RuntimeException('blockTypeResultCount(): invalid blocktype');

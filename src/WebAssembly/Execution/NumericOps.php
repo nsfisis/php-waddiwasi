@@ -682,7 +682,8 @@ final readonly class NumericOps
         }
         if ($x < -2147483648.0) {
             return -2147483648;
-        } elseif ($x > 2147483647.0) {
+        }
+        if ($x > 2147483647.0) {
             return 2147483647;
         }
         return (int) round($x, mode: RoundingMode::TowardsZero);
@@ -695,7 +696,8 @@ final readonly class NumericOps
         }
         if ($x < 0.0) {
             return 0;
-        } elseif ($x > 4294967295.0) {
+        }
+        if ($x > 4294967295.0) {
             return -1;
         }
         return self::convertU32ToS32((int) round($x, mode: RoundingMode::TowardsZero));
@@ -708,7 +710,8 @@ final readonly class NumericOps
         }
         if ($x < -2147483648.0) {
             return -2147483648;
-        } elseif ($x > 2147483647.0) {
+        }
+        if ($x > 2147483647.0) {
             return 2147483647;
         }
         return (int) round($x, mode: RoundingMode::TowardsZero);
@@ -721,7 +724,8 @@ final readonly class NumericOps
         }
         if ($x < 0.0) {
             return 0;
-        } elseif ($x > 4294967295.0) {
+        }
+        if ($x > 4294967295.0) {
             return -1;
         }
         return self::convertU32ToS32((int) round($x, mode: RoundingMode::TowardsZero));
@@ -1068,7 +1072,8 @@ final readonly class NumericOps
         }
         if ($x < -9223372036854775808.0) {
             return PHP_INT_MIN;
-        } elseif ($x >= 9223372036854775808.0) {
+        }
+        if ($x >= 9223372036854775808.0) {
             return PHP_INT_MAX;
         }
         return (int) round($x, mode: RoundingMode::TowardsZero);
@@ -1081,9 +1086,11 @@ final readonly class NumericOps
         }
         if ($x < 0.0) {
             return 0;
-        } elseif (is_infinite($x)) {
+        }
+        if (is_infinite($x)) {
             return self::bigIntToPhpInt('18446744073709551615');
-        } elseif (bccomp('18446744073709551615', sprintf('%.9F', $x)) < 0) {
+        }
+        if (bccomp('18446744073709551615', sprintf('%.9F', $x)) < 0) {
             return self::bigIntToPhpInt('18446744073709551615');
         }
         return self::bigIntToPhpInt(sprintf('%F', round($x, mode: RoundingMode::TowardsZero)));
@@ -1096,7 +1103,8 @@ final readonly class NumericOps
         }
         if ($x < -9223372036854775808.0) {
             return PHP_INT_MIN;
-        } elseif ($x >= 9223372036854775808.0) {
+        }
+        if ($x >= 9223372036854775808.0) {
             return PHP_INT_MAX;
         }
         return (int) round($x, mode: RoundingMode::TowardsZero);
@@ -1109,9 +1117,11 @@ final readonly class NumericOps
         }
         if ($x < 0.0) {
             return 0;
-        } elseif (is_infinite($x)) {
+        }
+        if (is_infinite($x)) {
             return self::bigIntToPhpInt('18446744073709551615');
-        } elseif (bccomp('18446744073709551615', sprintf('%.9F', $x)) < 0) {
+        }
+        if (bccomp('18446744073709551615', sprintf('%.9F', $x)) < 0) {
             return self::bigIntToPhpInt('18446744073709551615');
         }
         return self::bigIntToPhpInt(sprintf('%F', round($x, mode: RoundingMode::TowardsZero)));

@@ -133,7 +133,7 @@ final readonly class NumberParser
     }
 
     /**
-     * @return array{'' | '+' | '-', ?int}
+     * @return array{''|'+'|'-', ?int}
      *   The sign and the magnitude. The magnitude is reinterpreted as a signed
      *   64-bit integer, or null if it does not fit in 64 bits.
      */

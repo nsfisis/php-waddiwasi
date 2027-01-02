@@ -218,17 +218,21 @@ function toPhpLiteral(mixed $value): string
 {
     if ($value === null) {
         return 'null';
-    } elseif (is_int($value)) {
+    }
+    if (is_int($value)) {
         return (string) $value;
-    } elseif (is_string($value)) {
+    }
+    if (is_string($value)) {
         $value = strtr($value, [
             '\\' => '\\\\',
             "'" => "\\'",
         ]);
         return "'{$value}'";
-    } elseif (is_array($value) && array_is_list($value)) {
+    }
+    if (is_array($value) && array_is_list($value)) {
         return '[' . implode(', ', array_map(toPhpLiteral(...), $value)) . ']';
-    } elseif (is_array($value)) {
+    }
+    if (is_array($value)) {
         return '[' . implode(', ', array_map(fn ($k) => "'{$k}' => " . toPhpLiteral($value[$k]), array_keys($value))) . ']';
     }
     return 'ERROR';

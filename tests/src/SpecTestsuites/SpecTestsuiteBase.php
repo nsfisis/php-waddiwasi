@@ -65,7 +65,7 @@ abstract class SpecTestsuiteBase extends TestCase
 
     private static $registeredRuntimes = [];
 
-    private static $store = null;
+    private static $store;
 
     protected function runModuleCommand(
         string $filename,
@@ -307,7 +307,8 @@ abstract class SpecTestsuiteBase extends TestCase
                 $actionField,
                 array_map(self::wastValueToInternalValue(...), $actionArgs),
             );
-        } elseif ($actionType === 'get') {
+        }
+        if ($actionType === 'get') {
             $runtime = self::$runtimes[$targetModuleName];
             $addr = $runtime->getExport($actionField)->addr;
             return [$runtime->store->globals[$addr]->value];
